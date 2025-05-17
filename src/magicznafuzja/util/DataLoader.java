@@ -12,8 +12,6 @@ import java.util.List;
 public class DataLoader {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    // Zakładam, że pliki JSON są w resources: spells.json, ingredients.json
-
     public List<Spell> loadSpells() {
         try (InputStream is = getClass().getClassLoader().getResourceAsStream("magicznafuzja/resources/spells.json")) {
             if (is == null) {

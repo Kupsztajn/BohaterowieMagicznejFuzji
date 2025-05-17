@@ -7,7 +7,7 @@ import magicznafuzja.magic.CraftingSystem;
 
 public class CommandProcessor {
     private final Game game;
-    private final Player player;
+    private Player player;
     private final ExplorationSystem explorationSystem;
     private final CraftingSystem craftingSystem;
     private final ConsoleUI ui;
@@ -50,7 +50,8 @@ public class CommandProcessor {
                 break;
 
             case "stats":
-                ui.displayStatus(player, game.getCurrentExplorationTurn(), 20);
+                //TODO: wyświetlanie wyniku, score, hp, mana itp.
+                ui.displayStatus(player);
                 break;
 
             case "save":
@@ -81,5 +82,9 @@ public class CommandProcessor {
                 ui.displayMessage("Nieznana komenda: " + cmd);
                 break;
         }
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
     }
 }

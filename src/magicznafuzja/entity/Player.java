@@ -39,8 +39,7 @@ public class Player implements Combatant {
     }
 
     public void setHp(int hp) {
-        this.hp = Math.min(hp, maxHp);
-        if (this.hp < 0) this.hp = 0;
+        this.hp = hp;
     }
 
     public int getMaxHp() {
@@ -52,8 +51,7 @@ public class Player implements Combatant {
     }
 
     public void setMana(int mana) {
-        this.mana = Math.min(mana, maxMana);
-        if (this.mana < 0) this.mana = 0;
+        this.mana = mana;
     }
 
     public int getMaxMana() {
@@ -115,5 +113,28 @@ public class Player implements Combatant {
             System.out.println("Brak many!");
             return false;
         }
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+
+    public void setAttack(int attack) {
+        this.attack = attack;
+    }
+
+    public void setDefense(int defense) {
+        this.defense = defense;
+    }
+
+    public void setMaxHp(int maxHp) {
+        this.maxHp = maxHp;
+        if (hp > maxHp) hp = maxHp;
+    }
+
+    public void setMaxMana(int maxMana) {
+        this.maxMana = maxMana;
+        if (mana > maxMana) mana = maxMana;
     }
 }

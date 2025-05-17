@@ -19,7 +19,7 @@ import java.util.Random;
  */
 public class Game {
     private final Random rng;
-    private final Player player;
+    private Player player;
     private final ConsoleUI ui;
     private final CommandProcessor commandProcessor;
     private final ExplorationSystem explorationSystem;
@@ -73,7 +73,7 @@ public class Game {
             }
 
             // Wyświetlenie statusu gry
-            ui.displayStatus(player, currentExplorationTurn, MAX_EXPLORATION_TURNS);
+            ui.displayTurns(currentExplorationTurn,MAX_EXPLORATION_TURNS);
 
             // Przetwarzanie komendy użytkownika
             String command = ui.getPlayerInput();
@@ -127,10 +127,31 @@ public class Game {
      * Wczytanie stanu gry
      */
     public void loadGame() {
-        // Implementacja wczytywania gry
-        saveManager.loadGame();
-        ui.displayMessage("Gra została wczytana.");
+        Game loadedGame = saveManager.loadGame();
+        if (loadedGame != null) {
+            this.player.setMaxHp(loadedGame.player.getMaxHp());
+            this.player.setMaxMana(loadedGame.player.getMaxMana());
+
+            this.player.setHp(loadedGame.player.getHp());
+            this.player.setMana(loadedGame.player.getMana());
+
+            this.player.setName(loadedGame.player.getName());
+
+            this.player.setAttack(loadedGame.player.getAttack());
+            this.player.setDefense(loadedGame.player.getDefense());
+
+            this.player.getInventory().setIngredients(loadedGame.player.getInventory().getIngredients());
+            this.player.getSpellBook().setKnownSpells(loadedGame.player.getSpellBook().getKnownSpells());
+
+            this.currentExplorationTurn = loadedGame.currentExplorationTurn;
+
+            ui.displayMessage("Gra została wczytana.");
+        } else {
+            ui.displayMessage("Nie udało się wczytać zapisu.");
+        }
     }
+
+
 
     /**
      * Pobranie aktualnego gracza

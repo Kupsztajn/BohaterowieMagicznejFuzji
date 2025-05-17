@@ -1,0 +1,1 @@
+{"player":{"hp":84,"name":"Gracz","maxHp":100,"mana":50,"maxMana":50,"attack":10,"defense":5,"inventory":{"ingredients":["Czarna Perła","Czerwony Proszek","Lodowy Kryształ","Czarna Perła","Iskra"]},"spellBook":{"knownSpells":[]},"alive":true},"currentExplorationTurn":1}

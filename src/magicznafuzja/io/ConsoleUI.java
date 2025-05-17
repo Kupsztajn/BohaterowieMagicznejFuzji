@@ -25,7 +25,6 @@ public class ConsoleUI {
         this.explorationSystem = explorationSystem;
         this.craftingSystem = craftingSystem;
         this.scanner = new Scanner(System.in);
-        System.out.println("Stworzono nowe ConsoleUI");
     }
 
     public void start() {
@@ -84,13 +83,11 @@ public class ConsoleUI {
     }
 
     public void displayWelcomeMessage() {
-        System.out.println("Welcome!");
+        System.out.println("Witaj w Bohaterach Magicznej Fuzji!");
     }
 
-    public void displayStatus(Player player, int currentExplorationTurn, int maxExplorationTurns) {
-        System.out.println("Current exploration turn: " + currentExplorationTurn);
-        System.out.println("Max exploration turns: " + maxExplorationTurns);
-
+    public void displayStatus(Player player) {
+        System.out.println("Epickie statystyki");
     }
 
     public String getPlayerInput() {
@@ -109,7 +106,17 @@ public class ConsoleUI {
     }
 
     public void displayRunSummary(Player player, int currentExplorationTurn) {
+        //TODO: sensowne summary gry
         System.out.println("Current exploration turn: " + currentExplorationTurn);
         System.out.println("Current player: " + player.getName());
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public void displayTurns(int currentExplorationTurn, int MAX_EXPLORATION_TURNS) {
+        System.out.println("Aktualna tura: " + currentExplorationTurn);
+        System.out.println("Max tur: " + MAX_EXPLORATION_TURNS);
     }
 }

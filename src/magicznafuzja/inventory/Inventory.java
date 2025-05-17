@@ -39,4 +39,8 @@ public class Inventory {
             System.out.println(i + ": " + ingredients.get(i));
         }
     }
+
+    public void setIngredients(List<String> ingredients) {
+        this.ingredients = ingredients;
+    }
 }

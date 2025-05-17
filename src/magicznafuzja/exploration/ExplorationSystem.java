@@ -10,7 +10,7 @@ import java.util.Random;
 
 public class ExplorationSystem {
     private final Random rng;
-    private final Player player;
+    private Player player;
     private final CraftingSystem craftingSystem;
     private final EncounterGenerator encounterGenerator;
 
@@ -86,5 +86,9 @@ public class ExplorationSystem {
 
     public EncounterGenerator getEncounterGenerator() {
         return encounterGenerator;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
     }
 }
