@@ -7,6 +7,7 @@ import magicznafuzja.magic.CraftingSystem;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class CommandProcessor {
     private final Game game;
@@ -39,8 +40,11 @@ public class CommandProcessor {
         }
     }
 
-    public void processCommand(String command) {
-        String[] parts = command.trim().split("\\s+");
+    public void processCommand() {
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.nextLine();
+        String[] parts = input.split(" ");
+
         if (parts.length == 0 || parts[0].isEmpty()) {
             ConsoleUI.displayMessage("Nie podano komendy.");
             return;

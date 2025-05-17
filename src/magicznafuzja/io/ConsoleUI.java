@@ -1,15 +1,6 @@
 package magicznafuzja.io;
 
 import magicznafuzja.entity.Player;
-import magicznafuzja.entity.Enemy;
-import magicznafuzja.combat.CombatSystem;
-import magicznafuzja.exploration.ExplorationSystem;
-import magicznafuzja.magic.CraftingSystem;
-import magicznafuzja.magic.Spell;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
 
 public final class ConsoleUI {
 
@@ -19,11 +10,6 @@ public final class ConsoleUI {
 
     public static void displayStatus(Player player) {
         ConsoleUI.displayMessage("Epickie statystyki");
-    }
-
-    public static String getPlayerInput() {
-        Scanner scanner = new Scanner(System.in);
-        return scanner.nextLine();
     }
 
     public static void displayGameOver(int currentExplorationTurn, Player player) {

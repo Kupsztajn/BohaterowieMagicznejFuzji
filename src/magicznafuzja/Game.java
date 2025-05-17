@@ -74,8 +74,7 @@ public class Game {
             ConsoleUI.displayTurns(currentExplorationTurn,MAX_EXPLORATION_TURNS);
 
             // Przetwarzanie komendy użytkownika
-            String command = ConsoleUI.getPlayerInput();
-            commandProcessor.processCommand(command);
+            commandProcessor.processCommand();
         }
 
         ConsoleUI.displayGameOver(currentExplorationTurn, player);
