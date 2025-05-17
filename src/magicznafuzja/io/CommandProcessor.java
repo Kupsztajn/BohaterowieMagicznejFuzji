@@ -10,21 +10,19 @@ public class CommandProcessor {
     private Player player;
     private final ExplorationSystem explorationSystem;
     private final CraftingSystem craftingSystem;
-    private final ConsoleUI ui;
 
     public CommandProcessor(Game game, Player player, ExplorationSystem explorationSystem,
-                            CraftingSystem craftingSystem, ConsoleUI ui) {
+                            CraftingSystem craftingSystem) {
         this.game = game;
         this.player = player;
         this.explorationSystem = explorationSystem;
         this.craftingSystem = craftingSystem;
-        this.ui = ui;
     }
 
     public void processCommand(String command) {
         String[] parts = command.trim().split("\\s+");
         if (parts.length == 0 || parts[0].isEmpty()) {
-            ui.displayMessage("Nie podano komendy.");
+            ConsoleUI.displayMessage("Nie podano komendy.");
             return;
         }
 
@@ -32,13 +30,9 @@ public class CommandProcessor {
 
         switch (cmd) {
             case "explore":
-                boolean continueExploration = explorationSystem.exploreTurn();
-                if (continueExploration) {
-                    game.incrementExplorationTurn();
-                    ui.displayMessage("Mija jedna tura.");
-                } else {
-                    // Eksploracja przerwana (np. walka)
-                }
+                explorationSystem.exploreTurn();
+                game.incrementExplorationTurn();
+                ConsoleUI.displayMessage("Mija jedna tura.");
                 break;
 
             case "inv":
@@ -51,7 +45,7 @@ public class CommandProcessor {
 
             case "stats":
                 //TODO: wyświetlanie wyniku, score, hp, mana itp.
-                ui.displayStatus(player);
+                ConsoleUI.displayStatus(player);
                 break;
 
             case "save":
@@ -63,23 +57,24 @@ public class CommandProcessor {
                 break;
 
             case "quit":
-                ui.displayMessage("Zakończono grę.");
+                ConsoleUI.displayMessage("Zakończono grę.");
                 game.stopGame();
                 break;
 
             case "help":
-                ui.displayMessage("dostępne komendy:");
-                ui.displayMessage("quit");
-                ui.displayMessage("load");
-                ui.displayMessage("save");
-                ui.displayMessage("stats");
-                ui.displayMessage("spells");
-                ui.displayMessage("inv");
-                ui.displayMessage("explore");
+                ConsoleUI.displayMessage("dostępne komendy:");
+                ConsoleUI.displayMessage("quit");
+                ConsoleUI.displayMessage("load");
+                ConsoleUI.displayMessage("save");
+                ConsoleUI.displayMessage("stats");
+                ConsoleUI.displayMessage("spells");
+                ConsoleUI.displayMessage("craft");
+                ConsoleUI.displayMessage("inv");
+                ConsoleUI.displayMessage("explore");
                 break;
 
             default:
-                ui.displayMessage("Nieznana komenda: " + cmd);
+                ConsoleUI.displayMessage("Nieznana komenda: " + cmd);
                 break;
         }
     }

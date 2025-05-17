@@ -21,26 +21,26 @@ public class ExplorationSystem {
         this.encounterGenerator = new EncounterGenerator(rng, enemies);
     }
 
-    public boolean exploreTurn() {
+    public void exploreTurn() {
         int roll = rng.nextInt(100) + 1;
         String event = encounterGenerator.rollEvent(roll);
         switch (event) {
             case "Enemy":
                 System.out.println("Spotykasz wroga! Walka się zaczyna.");
                 startCombat();
-                return false;
+                return;
             case "Chest":
                 openChest();
-                return true;
+                return;
             case "Monolith":
                 discoverMonolith();
-                return true;
+                return;
             case "RareEvent":
                 rareEvent();
-                return true;
+                return;
             default:
                 System.out.println("Nieznane wydarzenie eksploracji.");
-                return true;
+                return;
         }
     }
 

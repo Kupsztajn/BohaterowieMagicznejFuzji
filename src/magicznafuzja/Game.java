@@ -20,7 +20,6 @@ import java.util.Random;
 public class Game {
     private final Random rng;
     private Player player;
-    private final ConsoleUI ui;
     private final CommandProcessor commandProcessor;
     private final ExplorationSystem explorationSystem;
     private final CraftingSystem craftingSystem;
@@ -47,8 +46,7 @@ public class Game {
         this.explorationSystem = new ExplorationSystem(player, craftingSystem, enemies);
 
         // Teraz możemy utworzyć UI i procesor komend
-        this.ui = new ConsoleUI(player, explorationSystem, craftingSystem);
-        this.commandProcessor = new CommandProcessor(this, player, explorationSystem, craftingSystem, ui);
+        this.commandProcessor = new CommandProcessor(this, player, explorationSystem, craftingSystem);
 
         this.currentExplorationTurn = 0;
         this.gameRunning = true;
@@ -58,7 +56,7 @@ public class Game {
      * Główna metoda uruchamiająca grę
      */
     public void run() {
-        ui.displayWelcomeMessage();
+        ConsoleUI.displayWelcomeMessage();
 
         // Główna pętla gry
         while (gameRunning) {
@@ -73,22 +71,22 @@ public class Game {
             }
 
             // Wyświetlenie statusu gry
-            ui.displayTurns(currentExplorationTurn,MAX_EXPLORATION_TURNS);
+            ConsoleUI.displayTurns(currentExplorationTurn,MAX_EXPLORATION_TURNS);
 
             // Przetwarzanie komendy użytkownika
-            String command = ui.getPlayerInput();
+            String command = ConsoleUI.getPlayerInput();
             commandProcessor.processCommand(command);
         }
 
-        ui.displayGameOver(currentExplorationTurn, player);
+        ConsoleUI.displayGameOver(currentExplorationTurn, player);
     }
 
     /**
      * Zakończenie aktualnego runu gry
      */
     private void endRun() {
-        ui.displayMessage("Zakończyłeś eksplorację ruin!");
-        ui.displayRunSummary(player, currentExplorationTurn);
+        ConsoleUI.displayMessage("Zakończyłeś eksplorację ruin!");
+        ConsoleUI.displayRunSummary(player, currentExplorationTurn);
         gameRunning = false;
     }
 
@@ -96,7 +94,7 @@ public class Game {
      * Obsługa śmierci gracza
      */
     private void handlePlayerDeath() {
-        ui.displayMessage("Zostałeś pokonany!");
+        ConsoleUI.displayMessage("Zostałeś pokonany!");
         gameRunning = false;
     }
 
@@ -105,7 +103,7 @@ public class Game {
      */
     public void incrementExplorationTurn() {
         currentExplorationTurn++;
-        ui.displayMessage("Tura eksploracji: " + currentExplorationTurn + "/" + MAX_EXPLORATION_TURNS);
+        ConsoleUI.displayMessage("Tura eksploracji: " + currentExplorationTurn + "/" + MAX_EXPLORATION_TURNS);
     }
 
     /**
@@ -120,7 +118,7 @@ public class Game {
      */
     public void saveGame() {
         saveManager.saveGame(this);
-        ui.displayMessage("Gra została zapisana.");
+        ConsoleUI.displayMessage("Gra została zapisana.");
     }
 
     /**
@@ -145,9 +143,9 @@ public class Game {
 
             this.currentExplorationTurn = loadedGame.currentExplorationTurn;
 
-            ui.displayMessage("Gra została wczytana.");
+            ConsoleUI.displayMessage("Gra została wczytana.");
         } else {
-            ui.displayMessage("Nie udało się wczytać zapisu.");
+            ConsoleUI.displayMessage("Nie udało się wczytać zapisu.");
         }
     }
 
