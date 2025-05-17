@@ -1,0 +1,12 @@
+[
+  {"name": "Lodowy Goblin", "maxHp": 30, "attack": 5, "defense": 2, "elementalWeakness": "fire", "elementalResistance": "ice"},
+  {"name": "Wodny Ork", "maxHp": 50, "attack": 8, "defense": 5, "elementalWeakness": "poison", "elementalResistance": "earth"},
+  {"name": "Kamienny Szkielet", "maxHp": 25, "attack": 6, "defense": 3, "elementalWeakness": "blunt", "elementalResistance": "poison"},
+  {"name": "Wilkołak Belzedupa", "maxHp": 60, "attack": 10, "defense": 4, "elementalWeakness": "silver", "elementalResistance": "fire"},
+  {"name": "Nerdzi Czarownik", "maxHp": 40, "attack": 12, "defense": 2, "elementalWeakness": "physical", "elementalResistance": "magic"},
+  {"name": "Trawiasty Troll", "maxHp": 80, "attack": 15, "defense": 6, "elementalWeakness": "fire", "elementalResistance": "poison"},
+  {"name": "Duży Pająk", "maxHp": 35, "attack": 7, "defense": 2, "elementalWeakness": "fire", "elementalResistance": "poison"},
+  {"name": "Trawiasty Zombi", "maxHp": 45, "attack": 6, "defense": 3, "elementalWeakness": "fire", "elementalResistance": "blunt"},
+  {"name": "Belzedupi Demon", "maxHp": 70, "attack": 18, "defense": 8, "elementalWeakness": "holy", "elementalResistance": "fire"},
+  {"name": "Czarny Paladyn", "maxHp": 55, "attack": 9, "defense": 7, "elementalWeakness": "magic", "elementalResistance": "physical"}
+]

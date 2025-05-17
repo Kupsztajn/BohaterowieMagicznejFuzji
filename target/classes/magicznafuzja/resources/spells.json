@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Ognisty Pocisk",
+    "recipe": ["Czerwony Proszek", "Iskra"],
+    "element": "ogień",
+    "power": 25,
+    "manaCost": 10,
+    "duration": 0
+  },
+  {
+    "name": "Leczenie",
+    "recipe": ["Zielony Liść", "Kropla Wody"],
+    "element": "życie",
+    "power": -20,
+    "manaCost": 8,
+    "duration": 0
+  },
+  {
+    "name": "Zamrożenie",
+    "recipe": ["Lodowy Kryształ", "Kropla Wody"],
+    "element": "lód",
+    "power": 10,
+    "manaCost": 12,
+    "duration": 2
+  },
+  {
+    "name": "Tarcza Ognia",
+    "recipe": ["Czerwony Proszek", "Płomień Smoka"],
+    "element": "ogień",
+    "power": 0,
+    "manaCost": 15,
+    "duration": 3
+  },
+  {
+    "name": "Trucizna",
+    "recipe": ["Korzeń Mandragory", "Sproszkowany Kieł"],
+    "element": "toksyczny",
+    "power": 10,
+    "manaCost": 7,
+    "duration": 4
+  },
+  {
+    "name": "Błyskawica",
+    "recipe": ["Złoty Pył", "Iskra"],
+    "element": "elektryczność",
+    "power": 30,
+    "manaCost": 12,
+    "duration": 0
+  },
+  {
+    "name": "Ochrona Żywiołów",
+    "recipe": ["Czarna Perła", "Złoty Pył"],
+    "element": "magiczna",
+    "power": 0,
+    "manaCost": 20,
+    "duration": 5
+  },
+  {
+    "name": "Przyspieszenie",
+    "recipe": ["Korzeń Mandragory", "Zielony Liść"],
+    "element": "życie",
+    "power": 0,
+    "manaCost": 8,
+    "duration": 3
+  },
+  {
+    "name": "Porażenie",
+    "recipe": ["Złoty Pył", "Płomień Smoka"],
+    "element": "elektryczność",
+    "power": 15,
+    "manaCost": 10,
+    "duration": 2
+  },
+  {
+    "name": "Wyleczenie Trucizny",
+    "recipe": ["Kropla Wody", "Korzeń Mandragory"],
+    "element": "życie",
+    "power": -15,
+    "manaCost": 10,
+    "duration": 0
+  }
+]
