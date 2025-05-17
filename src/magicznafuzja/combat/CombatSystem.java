@@ -3,10 +3,12 @@ package magicznafuzja.combat;
 import magicznafuzja.entity.Player;
 import magicznafuzja.entity.Enemy;
 import magicznafuzja.exploration.ExplorationSystem;
+import magicznafuzja.io.ConsoleUI;
 import magicznafuzja.magic.CraftingSystem;
 import magicznafuzja.magic.Spell;
 import magicznafuzja.magic.SpellBook;
 
+import java.io.Console;
 import java.util.*;
 
 public class CombatSystem {
@@ -24,6 +26,22 @@ public class CombatSystem {
         this.scanner = new Scanner(System.in);
         this.rng = new Random();
         this.runAway = false;
+    }
+    private List<Integer> parseIndices(String[] parts) {
+        if (parts.length < 2) {
+            ConsoleUI.displayMessage("Podaj indeksy składników, np. craft 0 1");
+            return null;
+        }
+        List<Integer> idx = new ArrayList<>();
+        try {
+            for (int i = 1; i < parts.length; i++) {
+                idx.add(Integer.parseInt(parts[i]));
+            }
+            return idx;
+        } catch (NumberFormatException e) {
+            ConsoleUI.displayMessage("Indeksy muszą być liczbami całkowitymi.");
+            return null;
+        }
     }
 
     public void startCombat() {
@@ -79,12 +97,11 @@ public class CombatSystem {
                 break;
 
             case "improvise":
-                if (parts.length < 2) {
-                    System.out.println("Podaj indeksy składników do improwizacji (np. improvise 0 1).");
-                    break;
-                }
-                improviseSpell(parts);
+                List<Integer> idx = parseIndices(parts);
+                if (idx != null)
+                    craftingSystem.improviseInCombat(idx, player, enemy);
                 break;
+
 
             case "regen":
                 // Tu można dodać logikę leczenia/regeneracji many
@@ -143,8 +160,8 @@ public class CombatSystem {
                 if (!player.useMana(spell.getManaCost())) return;
                 enemy.takeDamage(damage);
                 System.out.println("Udało się improwizować zaklęcie " + spell.getName() + " i zadać " + damage + " obrażeń!");
-                // Można dodać  szansę na odkrycie zaklęcia:
-                if (!player.getSpellBook().knowsSpell(spell.getName()) && Math.random() < 0.3) {
+                // Odkrywa nowe zaklęcie
+                if (!player.getSpellBook().knowsSpell(spell.getName())) {
                     player.getSpellBook().discover(spell);
                 }
                 // Usuwamy składniki z ekwipunku

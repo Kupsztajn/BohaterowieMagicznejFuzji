@@ -19,7 +19,7 @@
     "name": "Zamrożenie",
     "recipe": ["Lodowy Kryształ", "Kropla Wody"],
     "element": "lód",
-    "power": 0,
+    "power": 10,
     "manaCost": 12,
     "duration": 2
   },

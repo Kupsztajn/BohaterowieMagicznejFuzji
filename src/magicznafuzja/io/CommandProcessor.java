@@ -5,6 +5,9 @@ import magicznafuzja.entity.Player;
 import magicznafuzja.exploration.ExplorationSystem;
 import magicznafuzja.magic.CraftingSystem;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CommandProcessor {
     private final Game game;
     private Player player;
@@ -17,6 +20,23 @@ public class CommandProcessor {
         this.player = player;
         this.explorationSystem = explorationSystem;
         this.craftingSystem = craftingSystem;
+    }
+
+    private List<Integer> parseIndices(String[] parts) {
+        if (parts.length < 2) {
+            ConsoleUI.displayMessage("Podaj indeksy składników, np. craft 0 1");
+            return null;
+        }
+        List<Integer> idx = new ArrayList<>();
+        try {
+            for (int i = 1; i < parts.length; i++) {
+                idx.add(Integer.parseInt(parts[i]));
+            }
+            return idx;
+        } catch (NumberFormatException e) {
+            ConsoleUI.displayMessage("Indeksy muszą być liczbami całkowitymi.");
+            return null;
+        }
     }
 
     public void processCommand(String command) {
@@ -42,6 +62,13 @@ public class CommandProcessor {
             case "spells":
                 player.getSpellBook().listSpells();
                 break;
+
+            case "craft":
+                List<Integer> idx = parseIndices(parts);
+                if (idx != null)
+                    craftingSystem.craftOutsideCombat(idx, player);
+                break;
+
 
             case "stats":
                 //TODO: wyświetlanie wyniku, score, hp, mana itp.
