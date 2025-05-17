@@ -14,11 +14,12 @@ public class Enemy implements Combatant {
     private String elementalWeakness;
     private String elementalResistance;
     private List<StatusEffect> activeStatusEffects;
+    private StatusEffect attackStatusEffect;
 
     public Enemy() {
     }
 
-    public Enemy(String name, int maxHp, int attack, int defense, String elementalWeakness, String elementalResistance) {
+    public Enemy(String name, int maxHp, int attack, int defense, String elementalWeakness, String elementalResistance, StatusEffect attackStatusEffect) {
         this.name = name;
         this.maxHp = maxHp;
         this.hp = maxHp;
@@ -27,6 +28,7 @@ public class Enemy implements Combatant {
         this.elementalWeakness = elementalWeakness;
         this.elementalResistance = elementalResistance;
         this.activeStatusEffects = new ArrayList<>();
+        this.attackStatusEffect = attackStatusEffect;
     }
 
     public String getName() {
@@ -91,10 +93,6 @@ public class Enemy implements Combatant {
     }
 
     @Override
-    public void updateStatusEffects() {
-
-    }
-
     public void processStatusEffects() {
         // Procesuj działanie efektów i skracaj ich czas trwania
         List<StatusEffect> toRemove = new ArrayList<>();
@@ -107,5 +105,17 @@ public class Enemy implements Combatant {
             }
         }
         activeStatusEffects.removeAll(toRemove);
+    }
+
+    public List<StatusEffect> getActiveStatusEffects() {
+        return activeStatusEffects;
+    }
+
+    public StatusEffect getAttackStatusEffect() {
+        return attackStatusEffect;
+    }
+
+    public void setAttackStatusEffect(StatusEffect x) {
+        attackStatusEffect = x;
     }
 }

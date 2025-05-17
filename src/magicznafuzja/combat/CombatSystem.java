@@ -2,13 +2,11 @@ package magicznafuzja.combat;
 
 import magicznafuzja.entity.Player;
 import magicznafuzja.entity.Enemy;
-import magicznafuzja.exploration.ExplorationSystem;
 import magicznafuzja.io.ConsoleUI;
 import magicznafuzja.magic.CraftingSystem;
 import magicznafuzja.magic.Spell;
 import magicznafuzja.magic.SpellBook;
 
-import java.io.Console;
 import java.util.*;
 
 public class CombatSystem {
@@ -64,6 +62,8 @@ public class CombatSystem {
                 ConsoleUI.displayMessage("Przegrałeś walkę...");
             }
         }
+        player.removeAllStatusEffects();
+
     }
 
     private void playerTurn() {
@@ -95,6 +95,7 @@ public class CombatSystem {
                 parts = input.split(" ");
 
                 spellName = input;
+                //TODO: warto rozważyć czy player nie powinien razem z poziomem na przykład damage multiplier móc ulepszać
                 castSpell(spellName,1.0);
                 break;
 
@@ -107,6 +108,7 @@ public class CombatSystem {
                 List<Integer> idx = parseIndices(parts);
                 if (idx != null) {
                     spellName = craftingSystem.improviseInCombat(idx, player, enemy);
+                    //TODO: warto rozważyć czy player nie powinien razem z poziomem na przykład damage multiplier móc ulepszać
                     if (spellName != null) castSpell(spellName,1.5);
                 }
 
@@ -156,6 +158,13 @@ public class CombatSystem {
             }
             damageMultiplier = Math.max(0, damageMultiplier);
             enemy.takeDamage((int)(spell.getPower()*damageMultiplier));
+
+            //Jeśli spell ma jakiś status effect, przeciwnik nie ma takiego statusu i mamy szczęście
+            if (spell.getSpellStatusEffect() != null && rng.nextInt(100)+1<25 && enemy.getActiveStatusEffects().stream()
+                    .noneMatch(e -> e.getType() == spell.getSpellStatusEffect().getType())) {
+                enemy.addStatusEffect(spell.getSpellStatusEffect());
+            }
+
         }
         if (spell.getPower() < 0) {
             player.heal((int)(-spell.getPower()*damageMultiplier));
@@ -163,7 +172,6 @@ public class CombatSystem {
         if (spell.getManaCost() < 0) {
             player.regenMana((int)(-spell.getManaCost()*damageMultiplier));
         }
-        // TODO: dodaj efekty statusowe, manaRestore, hpCost itp.
     }
 
     private void improviseSpell(String[] parts) {
@@ -223,5 +231,14 @@ public class CombatSystem {
         if (damage < 0) damage = 0;
         System.out.println(enemy.getName() + " atakuje i zadaje " + damage + " obrażeń!");
         player.takeDamage(damage);
+
+        //Jeśli atak przeciwnika ma jakiś status effect, gracz nie ma takiego statusu i ma szczęście
+        if (enemy.getAttackStatusEffect() != null && rng.nextInt(100)+1<25 && player.getActiveStatusEffects().stream()
+                .noneMatch(e -> e.getType() == enemy.getAttackStatusEffect().getType())) {
+            player.addStatusEffect(enemy.getAttackStatusEffect());
+        }
+
+        // Przetwarzamy efekty statusowe gracza
+        player.processStatusEffects();
     }
 }

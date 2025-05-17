@@ -85,6 +85,9 @@ public class Game {
     /**
      * Zakończenie aktualnego runu gry
      */
+    //TODO: narazie nic nie daje koniec gry.
+    //TODO: na koniec gry gracz powinien dostać pochwałę i stworzyć mu się nowy save gdzie wszystkie statystyki się (w tym zapamiętane spelle)
+    // tylko ekwipunek i licznik tur sie wyzeruje
     private void endRun() {
         ConsoleUI.displayMessage("Zakończyłeś eksplorację ruin!");
         ConsoleUI.displayRunSummary(player, currentExplorationTurn);
@@ -94,6 +97,7 @@ public class Game {
     /**
      * Obsługa śmierci gracza
      */
+    //TODO: może jakieś statystyki czy coś bo tera stypa
     private void handlePlayerDeath() {
         ConsoleUI.displayMessage("Zostałeś pokonany!");
         gameRunning = false;

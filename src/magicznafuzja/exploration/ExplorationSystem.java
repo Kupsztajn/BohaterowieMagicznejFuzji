@@ -26,7 +26,7 @@ public class ExplorationSystem {
         String event = encounterGenerator.rollEvent(roll);
         switch (event) {
             case "Enemy":
-                System.out.println("Spotykasz wroga! Walka się zaczyna.");
+                System.out.println("Spotykasz wroga! Zaczyna się walka.");
                 startCombat();
                 return;
             case "Chest":
@@ -39,6 +39,7 @@ public class ExplorationSystem {
                 rareEvent();
                 return;
             default:
+
                 System.out.println("Nieznane wydarzenie eksploracji.");
                 return;
         }
@@ -81,7 +82,9 @@ public class ExplorationSystem {
     }
 
     private void rareEvent() {
-        System.out.println("Występuje rzadkie wydarzenie eksploracji. Czujesz magiczną aurę...");
+        //TODO: !!!WAŻNE!!! bo pojawia sie w głównej pętli gry
+        //TODO: zaimplementować jakieś ciekawe wydarzenie np. może dostajesz jakieś zaklęcie albo nwm co. Coś unikalnego ciekawego
+        System.out.println("TODO: Występuje rzadkie wydarzenie eksploracji. Czujesz magiczną aurę...");
     }
 
     public EncounterGenerator getEncounterGenerator() {

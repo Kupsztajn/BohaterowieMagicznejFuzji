@@ -1,4 +1,4 @@
-//TODO: system levelovania
+//TODO: system levelovania??? chociaż sam nie wiem, ogólne podwaliny są, player ma defense, attack itd.
 package magicznafuzja.progression;
 
 import magicznafuzja.entity.Player;

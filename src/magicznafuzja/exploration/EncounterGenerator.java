@@ -26,7 +26,7 @@ public class EncounterGenerator {
     public Enemy generateEnemy() {
         if (enemies == null || enemies.isEmpty()) {
             // Jeśli lista jest pusta, zwróć domyślnego Goblina
-            return new Enemy("Nieznany Goblin", 30, 5, 2, "fire", "ice");
+            return new Enemy("Nieznany Goblin", 30, 5, 2, "ogień", "woda", null);
         }
         int index = rng.nextInt(enemies.size());
         Enemy template = enemies.get(index);
@@ -38,7 +38,8 @@ public class EncounterGenerator {
                 template.getAttack(),
                 template.getDefense(),
                 template.getElementalWeakness(),
-                template.getElementalResistance()
+                template.getElementalResistance(),
+                template.getAttackStatusEffect()
         );
     }
 

@@ -1,10 +1,15 @@
 package magicznafuzja.entity;
 
 import magicznafuzja.combat.Combatant;
+import magicznafuzja.combat.StatusEffect;
 import magicznafuzja.inventory.Inventory;
 import magicznafuzja.magic.SpellBook;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import java.util.ArrayList;
+import java.util.List;
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Player implements Combatant {
     private int hp;
@@ -16,6 +21,8 @@ public class Player implements Combatant {
     private int defense;
     private Inventory inventory;
     private SpellBook spellBook;
+    private List<StatusEffect> activeStatusEffects;
+
 
     public Player(String name, int maxHp, int maxMana, int attack, int defense) {
         this.name = name;
@@ -27,6 +34,8 @@ public class Player implements Combatant {
         this.defense = defense;
         this.inventory = new Inventory();
         this.spellBook = new SpellBook();
+        this.activeStatusEffects = new ArrayList<>();
+
     }
 
     public Player() {
@@ -91,9 +100,33 @@ public class Player implements Combatant {
     }
 
     @Override
-    public void updateStatusEffects() {
-        // Tu możesz dodać logikę aktualizacji statusów gracza
+    public void processStatusEffects() {
+        List<StatusEffect> toRemove = new ArrayList<>();
+        for (StatusEffect effect : activeStatusEffects) {
+            effect.applyEffect(this);
+            effect.decrementDuration();
+            if (effect.getDuration() <= 0) {
+                toRemove.add(effect);
+                System.out.println("Efekt " + effect.getType() + " na " + name + " wygasł.");
+            }
+        }
+        activeStatusEffects.removeAll(toRemove);
     }
+
+    public void removeAllStatusEffects() {
+        activeStatusEffects.clear();
+    }
+
+    public List<StatusEffect> getActiveStatusEffects() {
+        return activeStatusEffects;
+    }
+
+    @Override
+    public void addStatusEffect(StatusEffect effect) {
+        activeStatusEffects.add(effect);
+        System.out.println("Jesteś teraz pod wpływem efektu: " + effect.getType());
+    }
+
 
     @Override
     public boolean isAlive() {

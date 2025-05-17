@@ -1,5 +1,7 @@
 package magicznafuzja.magic;
 
+import magicznafuzja.combat.StatusEffect;
+
 import java.util.List;
 
 public class Spell {
@@ -8,19 +10,19 @@ public class Spell {
     private String element;
     private int power;
     private int manaCost;
-    private int duration;
+    private StatusEffect spellStatusEffect;
 
     // Konstruktor bezargumentowy potrzebny do Jacksona
     public Spell() {
     }
 
-    public Spell(String name, List<String> recipe, String element, int power, int manaCost, int duration) {
+    public Spell(String name, List<String> recipe, String element, int power, int manaCost, StatusEffect spellStatusEffect) {
         this.name = name;
         this.recipe = recipe;
         this.element = element;
         this.power = power;
         this.manaCost = manaCost;
-        this.duration = duration;
+        this.spellStatusEffect = spellStatusEffect;
     }
 
     // Gettery i settery
@@ -39,6 +41,6 @@ public class Spell {
     public int getManaCost() { return manaCost; }
     public void setManaCost(int manaCost) { this.manaCost = manaCost; }
 
-    public int getDuration() { return duration; }
-    public void setDuration(int duration) { this.duration = duration; }
+    public StatusEffect getSpellStatusEffect() { return spellStatusEffect; }
+    public void setSpellStatusEffect(StatusEffect spellStatusEffect) { this.spellStatusEffect = spellStatusEffect; }
 }

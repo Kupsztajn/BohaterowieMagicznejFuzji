@@ -1,5 +1,6 @@
 [
-  {"name": "Fireball", "recipe": ["Płomień Iskry", "Czerwony Proszek"], "element": "ogień", "power": 30, "manaCost": 10, "duration": 0},
-  {"name": "Mana", "recipe": ["Czerwony Proszek", "Błękitna Perła"], "element": "woda", "power": 0, "manaCost": -20, "duration": 0},
-  {"name": "Leczenie", "recipe": ["Płomień Iskry", "Błękitna Perła"], "element": "ziemia", "power": -20, "manaCost": 5, "duration": 0}
+  {"name": "Fireball", "recipe": ["Płomień Iskry", "Czerwony Proszek"], "element": "ogień", "power": 30, "manaCost": 10, "spellStatusEffect" : {"type": "BURN","duration": 2} },
+  {"name": "Mana", "recipe": ["Czerwony Proszek", "Błękitna Perła"], "element": "woda", "power": 0, "manaCost": -20, "spellStatusEffect" : null },
+  {"name": "Leczenie", "recipe": ["Płomień Iskry", "Błękitna Perła"], "element": "ziemia", "power": -20, "manaCost": 5, "spellStatusEffect" : null},
+  {"name": "Trucizna", "recipe": ["Trujący Kolec", "Błękitna Perła"], "element": "ziemia", "power": 5, "manaCost": 5, "spellStatusEffect" : {"type": "POISON","duration": 2}}
 ]

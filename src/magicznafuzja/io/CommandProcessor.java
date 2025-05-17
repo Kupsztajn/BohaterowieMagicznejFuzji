@@ -67,10 +67,6 @@ public class CommandProcessor {
                 player.getSpellBook().listSpells();
                 break;
 
-            case "cast":
-                //TODO: dodanie możliwości rzucania na siebie zaklęć poza walką, np. leczenie
-
-                break;
 
             case "rest":
                 player.regenMana((int)(player.getMaxMana() * 0.5));
@@ -94,6 +90,7 @@ public class CommandProcessor {
 
 
             case "stats":
+                //TODO: !!!WAŻNE!!! bo pojawia sie w głównej pętli gry
                 //TODO: wyświetlanie wyniku, score, hp, mana itp.
                 ConsoleUI.displayStatus(player);
                 break;
@@ -112,13 +109,13 @@ public class CommandProcessor {
                 break;
 
             case "help":
+                //TODO: może jakoś ładniej to wypisać
                 ConsoleUI.displayMessage("dostępne komendy:");
                 ConsoleUI.displayMessage("quit");
                 ConsoleUI.displayMessage("load");
                 ConsoleUI.displayMessage("save");
                 ConsoleUI.displayMessage("stats");
                 ConsoleUI.displayMessage("spells");
-                ConsoleUI.displayMessage("cast");
                 ConsoleUI.displayMessage("rest");
                 ConsoleUI.displayMessage("craft");
                 ConsoleUI.displayMessage("inv");
