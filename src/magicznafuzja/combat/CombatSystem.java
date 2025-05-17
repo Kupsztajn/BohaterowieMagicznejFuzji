@@ -29,12 +29,12 @@ public class CombatSystem {
     }
     private List<Integer> parseIndices(String[] parts) {
         if (parts.length < 2) {
-            ConsoleUI.displayMessage("Podaj indeksy składników, np. craft 0 1");
+            ConsoleUI.displayMessage("Podaj indeksy składników, np. 0 1");
             return null;
         }
         List<Integer> idx = new ArrayList<>();
         try {
-            for (int i = 1; i < parts.length; i++) {
+            for (int i = 0; i < parts.length; i++) {
                 idx.add(Integer.parseInt(parts[i]));
             }
             return idx;
@@ -49,9 +49,9 @@ public class CombatSystem {
         while (player.getHp() > 0 && enemy.getHp() > 0 && !runAway) {
             playerTurn();
             if (enemy.getHp() <= 0) {
-                System.out.println("Pokonałeś przeciwnika!");
+                ConsoleUI.displayMessage("Pokonałeś przeciwnika!");
                 int count = rng.nextInt(5) + 2;
-                System.out.println("Otwierasz skrzynię i znajdujesz składniki:");
+                ConsoleUI.displayMessage("Otwierasz skrzynię i znajdujesz składniki:");
                 for (int i = 0; i < count; i++) {
                     String ingredient = craftingSystem.getRandomIngredient(rng);
                     player.getInventory().addIngredient(ingredient);
@@ -61,13 +61,13 @@ public class CombatSystem {
             if (runAway) {break;}
             enemyTurn();
             if (player.getHp() <= 0) {
-                System.out.println("Przegrałeś walkę...");
+                ConsoleUI.displayMessage("Przegrałeś walkę...");
             }
         }
     }
 
     private void playerTurn() {
-        System.out.println("Twoja tura. Komendy: hit, run, spell <nazwa>, improvise <indeksy składników>, regen");
+        ConsoleUI.displayMessage("Twoja tura. Komendy: hit, run, cast, improvise, rest");
         String input = scanner.nextLine();
         String[] parts = input.split(" ");
 
@@ -79,37 +79,52 @@ public class CombatSystem {
 
             case "run":
                 if (Math.random() < 0.5) {
-                    System.out.println("Uciekłeś z walki!");
+                    ConsoleUI.displayMessage("Uciekłeś z walki!");
                     runAway = true;
                 } else {
-                    System.out.println("Nie udało się uciec! Wróg atakuje gratis!");
+                    ConsoleUI.displayMessage("Nie udało się uciec! Wróg wykorzystuje okazję!");
                     enemyTurn();
                 }
                 break;
 
-            case "spell":
+            case "cast":
+                player.getSpellBook().listSpells();
+                ConsoleUI.displayMessage("Podaj nazwę zaklęcia.");
+                input = scanner.nextLine();
+                parts = input.split(" ");
+
                 if (parts.length < 2) {
-                    System.out.println("Podaj nazwę zaklęcia.");
+                    ConsoleUI.displayMessage("Podaj nazwę zaklęcia.");
                     break;
                 }
-                String spellName = input.substring(6).trim(); // wyciągamy nazwę czaru
+                String spellName = input; // wyciągamy nazwę czaru
                 castSpell(spellName);
                 break;
 
             case "improvise":
+                player.getInventory().listIngredients();
+                ConsoleUI.displayMessage("Podaj indeksy przedmiotów.");
+                input = scanner.nextLine();
+                parts = input.split(" ");
+
                 List<Integer> idx = parseIndices(parts);
                 if (idx != null)
                     craftingSystem.improviseInCombat(idx, player, enemy);
                 break;
 
+            case "rest":
+                int regeneratedMana = (int)(player.getMana() + player.getMana() * 0.1);
+                player.setMana(regeneratedMana);
 
-            case "regen":
-                // Tu można dodać logikę leczenia/regeneracji many
-                System.out.println("Regeneracja jeszcze nie zaimplementowana.");
+                int regeneratedHp = (int)(player.getHp() + player.getHp() * 0.1);
+                player.setHp(regeneratedHp);
+
+                ConsoleUI.displayMessage("Odpoczywasz i regenerujesz trochę zdrowia oraz many.");
                 break;
 
+
             default:
-                System.out.println("Nieznana komenda.");
+                ConsoleUI.displayMessage("Nieznana komenda.");
                 break;
         }
     }
@@ -117,7 +132,7 @@ public class CombatSystem {
     private void castSpell(String spellName) {
         SpellBook spellBook = player.getSpellBook();
         if (!spellBook.knowsSpell(spellName)) {
-            System.out.println("Nie znasz tego zaklęcia.");
+            ConsoleUI.displayMessage("Nie znasz tego zaklęcia.");
             return;
         }
         Spell spell = spellBook.getSpellByName(spellName);
@@ -138,7 +153,7 @@ public class CombatSystem {
     private void improviseSpell(String[] parts) {
         List<String> invIngredients = player.getInventory().getIngredients();
         if (parts.length < 2) {
-            System.out.println("Podaj indeksy składników do improwizacji.");
+            ConsoleUI.displayMessage("Podaj indeksy składników do improwizacji.");
             return;
         }
 
@@ -169,7 +184,7 @@ public class CombatSystem {
                     player.getInventory().removeIngredient(ingr);
                 }
             } else {
-                System.out.println("Improwizacja nie powiodła się! Otrzymujesz 5 obrażeń.");
+                ConsoleUI.displayMessage("Improwizacja nie powiodła się! Otrzymujesz 5 obrażeń.");
                 player.takeDamage(5);
                 // Usuwamy składniki
                 for (String ingr : ingredientsToUse) {
@@ -177,7 +192,7 @@ public class CombatSystem {
                 }
             }
         } catch (NumberFormatException e) {
-            System.out.println("Indeksy składników muszą być liczbami.");
+            ConsoleUI.displayMessage("Indeksy składników muszą być liczbami.");
         }
     }
 

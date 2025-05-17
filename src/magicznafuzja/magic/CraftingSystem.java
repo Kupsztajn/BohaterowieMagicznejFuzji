@@ -65,7 +65,7 @@ public class CraftingSystem {
                     player.getInventory().removeIngredient(x);
                 }
             }
-        } else {                                 // PORAŻKA
+        } else {
             ConsoleUI.displayMessage("Zła receptura – składniki przepadają!");
             for(var x : used) {
                 player.getInventory().removeIngredient(x);
@@ -87,7 +87,7 @@ public class CraftingSystem {
 
             int dmg = (int) (spell.getPower() * 1.5);
             enemy.takeDamage(dmg);
-            System.out.printf("Improwizacja udana! %s za %d dmg%n",
+            System.out.printf("Improwizacja udana! %s za %d obrażeń%n",
                     spell.getName(), dmg);
 
             discover(spell, player);
@@ -96,7 +96,7 @@ public class CraftingSystem {
                 player.getInventory().removeIngredient(x);
             }
 
-        } else {                                 // pudło
+        } else {
             ConsoleUI.displayMessage("Improwizacja nieudana – tracisz 5 HP!");
             player.takeDamage(5);
             for(var x : used) {

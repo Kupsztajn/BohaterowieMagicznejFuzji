@@ -63,7 +63,24 @@ public class CommandProcessor {
                 player.getSpellBook().listSpells();
                 break;
 
+            case "cast":
+                //TODO: dodanie możliwości rzucania na siebie zaklęć poza walką, np. leczenie
+
+                break;
+
+            case "rest":
+                int regeneratedMana = (int)(player.getMana() + player.getMana() * 0.6);
+                player.setMana(regeneratedMana);
+
+                int regeneratedHp = (int)(player.getHp() + player.getHp() * 0.6);
+                player.setHp(regeneratedHp);
+
+                ConsoleUI.displayMessage("Odpoczywasz i regenerujesz sporo zdrowia oraz many.");
+                ConsoleUI.displayMessage("Mija jedna tura.");
+                break;
+
             case "craft":
+
                 List<Integer> idx = parseIndices(parts);
                 if (idx != null)
                     craftingSystem.craftOutsideCombat(idx, player);
@@ -95,6 +112,8 @@ public class CommandProcessor {
                 ConsoleUI.displayMessage("save");
                 ConsoleUI.displayMessage("stats");
                 ConsoleUI.displayMessage("spells");
+                ConsoleUI.displayMessage("cast");
+                ConsoleUI.displayMessage("rest");
                 ConsoleUI.displayMessage("craft");
                 ConsoleUI.displayMessage("inv");
                 ConsoleUI.displayMessage("explore");

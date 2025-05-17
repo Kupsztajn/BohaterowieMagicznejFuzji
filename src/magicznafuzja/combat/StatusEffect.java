@@ -1,6 +1,8 @@
 package magicznafuzja.combat;
 
 
+import magicznafuzja.io.ConsoleUI;
+
 public class StatusEffect {
     private StatusEffectType type;
     private int duration;
@@ -25,23 +27,23 @@ public class StatusEffect {
     public void applyEffect(Combatant target) {
         switch(type) {
             case BURN:
-                System.out.println("Efekt Płonący zadaje 5 obrażeń.");
+                ConsoleUI.displayMessage("Efekt Płonący zadaje 5 obrażeń.");
                 target.takeDamage(5);
                 break;
             case POISON:
-                System.out.println("Efekt Zatrucie zadaje 3 obrażenia.");
+                ConsoleUI.displayMessage("Efekt Zatrucie zadaje 3 obrażenia.");
                 target.takeDamage(3);
                 break;
             case FREEZE:
-                System.out.println("Efekt Zamrożenie - przeciwnik traci turę.");
+                ConsoleUI.displayMessage("Efekt Zamrożenie - przeciwnik traci turę.");
                 // Tutaj w CombatSystem będzie logika pomijania tury
                 break;
             case WEAKEN:
-                System.out.println("Efekt Osłabienie - atak przeciwnika jest mniejszy.");
+                ConsoleUI.displayMessage("Efekt Osłabienie - atak przeciwnika jest mniejszy.");
                 // Można obsłużyć modyfikując statystyki
                 break;
             case BLIND:
-                System.out.println("Efekt Oślepienie - 50% szansy na pudło.");
+                ConsoleUI.displayMessage("Efekt Oślepienie - 50% szansy na pudło.");
                 // Logika do walki
                 break;
         }
