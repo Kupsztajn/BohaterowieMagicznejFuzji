@@ -1,0 +1,148 @@
+package magicznafuzja;
+
+import magicznafuzja.entity.Enemy;
+import magicznafuzja.entity.Player;
+import magicznafuzja.exploration.ExplorationSystem;
+import magicznafuzja.io.CommandProcessor;
+import magicznafuzja.io.ConsoleUI;
+import magicznafuzja.magic.CraftingSystem;
+import magicznafuzja.magic.Ingredient;
+import magicznafuzja.magic.Spell;
+import magicznafuzja.util.DataLoader;
+import magicznafuzja.util.SaveManager;
+
+import java.util.List;
+import java.util.Random;
+
+/**
+ * Główna klasa gry zarządzająca pętlą rozgrywki
+ */
+public class Game {
+    private final Random rng;
+    private final Player player;
+    private final ConsoleUI ui;
+    private final CommandProcessor commandProcessor;
+    private final ExplorationSystem explorationSystem;
+    private final CraftingSystem craftingSystem;
+    private final SaveManager saveManager;
+
+    private int currentExplorationTurn;
+    private static final int MAX_EXPLORATION_TURNS = 20;
+    private boolean gameRunning;
+
+    public Game() {
+        this.rng = new Random();
+        this.saveManager = new SaveManager();
+
+        DataLoader dataLoader = new DataLoader();
+        // Wczytujemy najpierw dane, które potrzebne są do konstruktorów poniżej
+        List<Spell> spells = dataLoader.loadSpells();
+        List<Ingredient> ingredients = dataLoader.loadIngredients();
+        List<Enemy> enemies = dataLoader.loadEnemies();
+
+        // Inicjalizacja systemów musi być po wczytaniu danych
+        this.craftingSystem = new CraftingSystem(spells, ingredients);
+
+        this.player = new Player("Gracz", 100, 50, 10, 5);
+        this.explorationSystem = new ExplorationSystem(player, craftingSystem, enemies);
+
+        // Teraz możemy utworzyć UI i procesor komend
+        this.ui = new ConsoleUI(player, explorationSystem, craftingSystem);
+        this.commandProcessor = new CommandProcessor(this, player, explorationSystem, craftingSystem, ui);
+
+        this.currentExplorationTurn = 0;
+        this.gameRunning = true;
+    }
+
+    /**
+     * Główna metoda uruchamiająca grę
+     */
+    public void run() {
+        ui.displayWelcomeMessage();
+
+        // Główna pętla gry
+        while (gameRunning) {
+            if (currentExplorationTurn >= MAX_EXPLORATION_TURNS) {
+                endRun();
+                break;
+            }
+
+            if (!player.isAlive()) {
+                handlePlayerDeath();
+                break;
+            }
+
+            // Wyświetlenie statusu gry
+            ui.displayStatus(player, currentExplorationTurn, MAX_EXPLORATION_TURNS);
+
+            // Przetwarzanie komendy użytkownika
+            String command = ui.getPlayerInput();
+            commandProcessor.processCommand(command);
+        }
+
+        ui.displayGameOver(currentExplorationTurn, player);
+    }
+
+    /**
+     * Zakończenie aktualnego runu gry
+     */
+    private void endRun() {
+        ui.displayMessage("Zakończyłeś eksplorację ruin!");
+        ui.displayRunSummary(player, currentExplorationTurn);
+        gameRunning = false;
+    }
+
+    /**
+     * Obsługa śmierci gracza
+     */
+    private void handlePlayerDeath() {
+        ui.displayMessage("Zostałeś pokonany!");
+        gameRunning = false;
+    }
+
+    /**
+     * Inkrementacja licznika tur eksploracji
+     */
+    public void incrementExplorationTurn() {
+        currentExplorationTurn++;
+        ui.displayMessage("Tura eksploracji: " + currentExplorationTurn + "/" + MAX_EXPLORATION_TURNS);
+    }
+
+    /**
+     * Zatrzymanie gry
+     */
+    public void stopGame() {
+        gameRunning = false;
+    }
+
+    /**
+     * Zapisanie stanu gry
+     */
+    public void saveGame() {
+        saveManager.saveGame(this);
+        ui.displayMessage("Gra została zapisana.");
+    }
+
+    /**
+     * Wczytanie stanu gry
+     */
+    public void loadGame() {
+        // Implementacja wczytywania gry
+        saveManager.loadGame();
+        ui.displayMessage("Gra została wczytana.");
+    }
+
+    /**
+     * Pobranie aktualnego gracza
+     */
+    public Player getPlayer() {
+        return player;
+    }
+
+    /**
+     * Pobranie aktualnej tury eksploracji
+     */
+    public int getCurrentExplorationTurn() {
+        return currentExplorationTurn;
+    }
+}
