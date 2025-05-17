@@ -2,7 +2,6 @@ package magicznafuzja.magic;
 
 import magicznafuzja.entity.Enemy;
 import magicznafuzja.entity.Player;
-import magicznafuzja.inventory.Inventory;
 import magicznafuzja.io.ConsoleUI;
 
 import java.util.*;
@@ -73,28 +72,27 @@ public class CraftingSystem {
         }
     }
 
-    public void improviseInCombat(List<Integer> invIdx,
-                                  Player player,
-                                  Enemy enemy) {
+    public String improviseInCombat(List<Integer> invIdx,
+                                     Player player,
+                                     Enemy enemy) {
         List<String> bag  = player.getInventory().getIngredients();
         List<String> used = indicesToIngredients(invIdx, bag);
-        if (used == null) return;
+        if (used == null) return null;
 
         Spell spell = recipeMap.get(key(used));
 
         if (spell != null) {
-            if (!player.useMana(spell.getManaCost())) return;
+            if (!player.useMana(spell.getManaCost())) return null;
 
-            int dmg = (int) (spell.getPower() * 1.5);
-            enemy.takeDamage(dmg);
-            System.out.printf("Improwizacja udana! %s za %d obrażeń%n",
-                    spell.getName(), dmg);
-
-            discover(spell, player);
+            ConsoleUI.displayMessage("Improwizacja udana! Twój atak zadaje 50% więcej obrażeń!");
 
             for(var x : used) {
                 player.getInventory().removeIngredient(x);
             }
+
+            discover(spell, player);
+
+            return spell.getName();
 
         } else {
             ConsoleUI.displayMessage("Improwizacja nieudana – tracisz 5 HP!");
@@ -103,6 +101,7 @@ public class CraftingSystem {
                 player.getInventory().removeIngredient(x);
             }
         }
+        return null;
     }
 
     private List<String> indicesToIngredients(List<Integer> idx,

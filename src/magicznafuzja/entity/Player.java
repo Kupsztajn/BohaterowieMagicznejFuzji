@@ -85,7 +85,8 @@ public class Player implements Combatant {
 
     @Override
     public void heal(int amount) {
-        setHp(getHp() + amount);
+        int newHP = Math.min(getHp() + Math.max(0, amount), getMaxHp());
+        setHp(newHP);
         System.out.println("Gracz leczy się o " + amount + ". HP: " + getHp() + "/" + getMaxHp());
     }
 
@@ -105,6 +106,10 @@ public class Player implements Combatant {
 
     // Metoda zmniejszania many
     public boolean useMana(int cost) {
+        if (cost <= 0) {
+            System.out.println("Zużyto 0 many. Pozostało: " + mana);
+            return true;
+        }
         if (mana >= cost) {
             mana -= cost;
             System.out.println("Zużyto " + cost + " many. Pozostało: " + mana);
@@ -136,5 +141,11 @@ public class Player implements Combatant {
     public void setMaxMana(int maxMana) {
         this.maxMana = maxMana;
         if (mana > maxMana) mana = maxMana;
+    }
+
+    public void regenMana(int amount) {
+        int newMana = Math.min(getMana() + Math.max(0, amount), getMaxMana());
+        setMana(newMana);
+        System.out.println("Gracz odnawia manę o " + amount + ". Mana: " + getMana() + "/" + getMaxMana());
     }
 }

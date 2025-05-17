@@ -1,3 +1,4 @@
+//TODO: system levelovania
 package magicznafuzja.progression;
 
 import magicznafuzja.entity.Player;

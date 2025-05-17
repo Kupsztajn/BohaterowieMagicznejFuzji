@@ -25,12 +25,12 @@ public class CommandProcessor {
 
     private List<Integer> parseIndices(String[] parts) {
         if (parts.length < 2) {
-            ConsoleUI.displayMessage("Podaj indeksy składników, np. craft 0 1");
+            ConsoleUI.displayMessage("Podaj indeksy składników, np. 0 1");
             return null;
         }
         List<Integer> idx = new ArrayList<>();
         try {
-            for (int i = 1; i < parts.length; i++) {
+            for (int i = 0; i < parts.length; i++) {
                 idx.add(Integer.parseInt(parts[i]));
             }
             return idx;
@@ -73,17 +73,19 @@ public class CommandProcessor {
                 break;
 
             case "rest":
-                int regeneratedMana = (int)(player.getMana() + player.getMana() * 0.6);
-                player.setMana(regeneratedMana);
+                player.regenMana((int)(player.getMaxMana() * 0.5));
 
-                int regeneratedHp = (int)(player.getHp() + player.getHp() * 0.6);
-                player.setHp(regeneratedHp);
+                player.heal((int)(player.getMaxHp() * 0.5));
 
                 ConsoleUI.displayMessage("Odpoczywasz i regenerujesz sporo zdrowia oraz many.");
                 ConsoleUI.displayMessage("Mija jedna tura.");
                 break;
 
             case "craft":
+                player.getInventory().listIngredients();
+                ConsoleUI.displayMessage("Podaj indeksy przedmiotów.");
+                input = scanner.nextLine();
+                parts = input.split(" ");
 
                 List<Integer> idx = parseIndices(parts);
                 if (idx != null)

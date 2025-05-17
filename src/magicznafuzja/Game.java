@@ -57,6 +57,8 @@ public class Game {
      */
     public void run() {
         ConsoleUI.displayWelcomeMessage();
+        //TODO: menu główne: kontynuuj,nowa gra, podaj nazwe postaci itd.
+        //TODO: zaczynając nową grę gracz powinien dostać 5 losowych przedmiotów
 
         // Główna pętla gry
         while (gameRunning) {

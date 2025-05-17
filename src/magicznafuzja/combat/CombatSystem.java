@@ -70,6 +70,7 @@ public class CombatSystem {
         ConsoleUI.displayMessage("Twoja tura. Komendy: hit, run, cast, improvise, rest");
         String input = scanner.nextLine();
         String[] parts = input.split(" ");
+        String spellName = null;
 
         switch (parts[0].toLowerCase()) {
             case "hit":
@@ -93,12 +94,8 @@ public class CombatSystem {
                 input = scanner.nextLine();
                 parts = input.split(" ");
 
-                if (parts.length < 2) {
-                    ConsoleUI.displayMessage("Podaj nazwę zaklęcia.");
-                    break;
-                }
-                String spellName = input; // wyciągamy nazwę czaru
-                castSpell(spellName);
+                spellName = input;
+                castSpell(spellName,1.0);
                 break;
 
             case "improvise":
@@ -108,15 +105,18 @@ public class CombatSystem {
                 parts = input.split(" ");
 
                 List<Integer> idx = parseIndices(parts);
-                if (idx != null)
-                    craftingSystem.improviseInCombat(idx, player, enemy);
+                if (idx != null) {
+                    spellName = craftingSystem.improviseInCombat(idx, player, enemy);
+                    if (spellName != null) castSpell(spellName,1.5);
+                }
+
                 break;
 
             case "rest":
-                int regeneratedMana = (int)(player.getMana() + player.getMana() * 0.1);
+                int regeneratedMana = (int)(player.getMana() + player.getMana() * 0.2);
                 player.setMana(regeneratedMana);
 
-                int regeneratedHp = (int)(player.getHp() + player.getHp() * 0.1);
+                int regeneratedHp = (int)(player.getHp() + player.getHp() * 0.2);
                 player.setHp(regeneratedHp);
 
                 ConsoleUI.displayMessage("Odpoczywasz i regenerujesz trochę zdrowia oraz many.");
@@ -129,7 +129,7 @@ public class CombatSystem {
         }
     }
 
-    private void castSpell(String spellName) {
+    private void castSpell(String spellName, Double damageMultiplier) {
         SpellBook spellBook = player.getSpellBook();
         if (!spellBook.knowsSpell(spellName)) {
             ConsoleUI.displayMessage("Nie znasz tego zaklęcia.");
@@ -143,11 +143,27 @@ public class CombatSystem {
 
         // Prosty efekt czaru - ujemne power to leczenie, dodatnie to obrażenia
         if (spell.getPower() > 0) {
-            enemy.takeDamage(spell.getPower());
-        } else if (spell.getPower() < 0) {
-            player.heal(-spell.getPower());
+            //poprawnie rzucone zaklecie, wróg dostaje damage
+            if(Objects.equals(enemy.getElementalWeakness(), spell.getElement())) {
+                //zadaj więcej jeśli jest słaby na ataki tego żywiołu
+                ConsoleUI.displayMessage("To zaklęcie jest niezwykle efektywne!");
+                damageMultiplier += 0.5;
+            }
+            if(Objects.equals(enemy.getElementalResistance(), spell.getElement())) {
+                // zadaj mniej jeśli jest odporny
+                ConsoleUI.displayMessage("To zaklęcie jest mało efektywne.");
+                damageMultiplier -= 0.5;
+            }
+            damageMultiplier = Math.max(0, damageMultiplier);
+            enemy.takeDamage((int)(spell.getPower()*damageMultiplier));
         }
-        // TODO: dodaj efekty statusowe, manyRestore, hpCost itp.
+        if (spell.getPower() < 0) {
+            player.heal((int)(-spell.getPower()*damageMultiplier));
+        }
+        if (spell.getManaCost() < 0) {
+            player.regenMana((int)(-spell.getManaCost()*damageMultiplier));
+        }
+        // TODO: dodaj efekty statusowe, manaRestore, hpCost itp.
     }
 
     private void improviseSpell(String[] parts) {

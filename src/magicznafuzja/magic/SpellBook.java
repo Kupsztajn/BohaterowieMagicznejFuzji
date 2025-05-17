@@ -42,7 +42,11 @@ public class SpellBook {
             return;
         }
         for (Spell spell : knownSpells) {
-            System.out.println("- " + spell.getName());
+            System.out.println(
+                    "- " + spell.getName() +
+                            " - moc: " + (Math.max(spell.getPower(), 0)) +
+                            " żywioł: " + spell.getElement()
+            );
         }
     }
 }

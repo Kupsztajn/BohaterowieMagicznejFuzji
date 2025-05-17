@@ -60,7 +60,7 @@ public class ExplorationSystem {
     }
 
     private void discoverMonolith() {
-        System.out.println("Znajdujesz monolit, który odsłania fragment receptury zaklęcia.");
+        System.out.println("Znajdujesz monolit, który odsłania recepture zaklęcia.");
 
         var spells = craftingSystem.getSpells();
         if (spells.isEmpty()) {

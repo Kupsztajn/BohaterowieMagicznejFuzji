@@ -1,12 +1,25 @@
 [
-  {"name": "Lodowy Goblin", "maxHp": 30, "attack": 5, "defense": 2, "elementalWeakness": "fire", "elementalResistance": "ice"},
-  {"name": "Wodny Ork", "maxHp": 50, "attack": 8, "defense": 5, "elementalWeakness": "poison", "elementalResistance": "earth"},
-  {"name": "Kamienny Szkielet", "maxHp": 25, "attack": 6, "defense": 3, "elementalWeakness": "blunt", "elementalResistance": "poison"},
-  {"name": "Wilkołak Belzedupa", "maxHp": 60, "attack": 10, "defense": 4, "elementalWeakness": "silver", "elementalResistance": "fire"},
-  {"name": "Nerdzi Czarownik", "maxHp": 40, "attack": 12, "defense": 2, "elementalWeakness": "physical", "elementalResistance": "magic"},
-  {"name": "Trawiasty Troll", "maxHp": 80, "attack": 15, "defense": 6, "elementalWeakness": "fire", "elementalResistance": "poison"},
-  {"name": "Duży Pająk", "maxHp": 35, "attack": 7, "defense": 2, "elementalWeakness": "fire", "elementalResistance": "poison"},
-  {"name": "Trawiasty Zombi", "maxHp": 45, "attack": 6, "defense": 3, "elementalWeakness": "fire", "elementalResistance": "blunt"},
-  {"name": "Belzedupi Demon", "maxHp": 70, "attack": 18, "defense": 8, "elementalWeakness": "holy", "elementalResistance": "fire"},
-  {"name": "Czarny Paladyn", "maxHp": 55, "attack": 9, "defense": 7, "elementalWeakness": "magic", "elementalResistance": "physical"}
+  {"name": "Ognisty Żarłacz", "maxHp": 60, "attack": 15, "defense": 6, "elementalWeakness": "woda", "elementalResistance": "ogień"},
+  {"name": "Płomienny Duch", "maxHp": 45, "attack": 18, "defense": 4, "elementalWeakness": "woda", "elementalResistance": "ogień"},
+
+  {"name": "Morski Ork", "maxHp": 70, "attack": 12, "defense": 8, "elementalWeakness": "trucizna", "elementalResistance": "woda"},
+  {"name": "Lodowy Troll", "maxHp": 55, "attack": 14, "defense": 7, "elementalWeakness": "ogień", "elementalResistance": "woda"},
+
+  {"name": "Kamienny Golem", "maxHp": 80, "attack": 20, "defense": 10, "elementalWeakness": "air", "elementalResistance": "ziemia"},
+  {"name": "Korzeń Lasu", "maxHp": 60, "attack": 13, "defense": 9, "elementalWeakness": "ogień", "elementalResistance": "ziemia"},
+
+  {"name": "Wiatrak Skrzydlaty", "maxHp": 50, "attack": 16, "defense": 5, "elementalWeakness": "ziemia", "elementalResistance": "air"},
+  {"name": "Burzowy Orzeł", "maxHp": 45, "attack": 17, "defense": 4, "elementalWeakness": "ziemia", "elementalResistance": "air"},
+
+  {"name": "Rycerz Światła", "maxHp": 65, "attack": 14, "defense": 6, "elementalWeakness": "ciemność", "elementalResistance": "światłość"},
+  {"name": "Duch Anioła", "maxHp": 50, "attack": 12, "defense": 7, "elementalWeakness": "ciemność", "elementalResistance": "światłość"},
+
+  {"name": "Mroczny Cień", "maxHp": 55, "attack": 15, "defense": 5, "elementalWeakness": "światłość", "elementalResistance": "ciemność"},
+  {"name": "Złowrogi Nekromanta", "maxHp": 60, "attack": 18, "defense": 6, "elementalWeakness": "światłość", "elementalResistance": "ciemność"},
+
+  {"name": "Magiczny Elemental", "maxHp": 70, "attack": 20, "defense": 7, "elementalWeakness": "trucizna", "elementalResistance": "magia"},
+  {"name": "Mistyczny Strażnik", "maxHp": 60, "attack": 17, "defense": 8, "elementalWeakness": "trucizna", "elementalResistance": "magia"},
+
+  {"name": "Zatruty Wąż", "maxHp": 50, "attack": 16, "defense": 5, "elementalWeakness": "ogień", "elementalResistance": "trucizna"},
+  {"name": "Trujący Pająk", "maxHp": 45, "attack": 14, "defense": 4, "elementalWeakness": "ogień", "elementalResistance": "trucizna"}
 ]
