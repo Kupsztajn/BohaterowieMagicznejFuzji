@@ -74,6 +74,7 @@ public class CommandProcessor {
                 player.heal((int)(player.getMaxHp() * 0.5));
 
                 ConsoleUI.displayMessage("Odpoczywasz i regenerujesz sporo zdrowia oraz many.");
+                game.incrementExplorationTurn();
                 ConsoleUI.displayMessage("Mija jedna tura.");
                 break;
 
