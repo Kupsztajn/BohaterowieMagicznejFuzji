@@ -160,7 +160,7 @@ public class CombatSystem {
             enemy.takeDamage((int)(spell.getPower()*damageMultiplier));
 
             //Jeśli spell ma jakiś status effect, przeciwnik nie ma takiego statusu i mamy szczęście
-            if (spell.getSpellStatusEffect() != null && rng.nextInt(100)+1<25 && enemy.getActiveStatusEffects().stream()
+            if (spell.getSpellStatusEffect() != null && rng.nextInt(100)+1<85 && enemy.getActiveStatusEffects().stream()
                     .noneMatch(e -> e.getType() == spell.getSpellStatusEffect().getType())) {
                 enemy.addStatusEffect(spell.getSpellStatusEffect());
             }

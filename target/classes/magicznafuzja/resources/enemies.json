@@ -1,4 +1,5 @@
 [
+
   {"name": "Ognisty Żarłacz", "maxHp": 60, "attack": 15, "defense": 6, "elementalWeakness": "woda", "elementalResistance": "ogień", "attackStatusEffect" : {"type": "FREEZE","duration": 2}},
   {"name": "Płomienny Duch", "maxHp": 45, "attack": 18, "defense": 4, "elementalWeakness": "woda", "elementalResistance": "ogień", "attackStatusEffect" : {"type": "WEAKNESS","duration": 2}},
 
