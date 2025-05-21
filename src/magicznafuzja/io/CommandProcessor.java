@@ -41,6 +41,7 @@ public class CommandProcessor {
     }
 
     public void processCommand() {
+        System.out.print("> ");
         Scanner scanner = new Scanner(System.in);
         String input = scanner.nextLine();
         String[] parts = input.split(" ");
@@ -91,8 +92,6 @@ public class CommandProcessor {
 
 
             case "stats":
-                //TODO: !!!WAŻNE!!! bo pojawia sie w głównej pętli gry
-                //TODO: wyświetlanie wyniku, score, hp, mana itp.
                 ConsoleUI.displayStatus(player);
                 break;
 
@@ -110,17 +109,16 @@ public class CommandProcessor {
                 break;
 
             case "help":
-                //TODO: może jakoś ładniej to wypisać
-                ConsoleUI.displayMessage("dostępne komendy:");
-                ConsoleUI.displayMessage("quit");
-                ConsoleUI.displayMessage("load");
-                ConsoleUI.displayMessage("save");
-                ConsoleUI.displayMessage("stats");
-                ConsoleUI.displayMessage("spells");
-                ConsoleUI.displayMessage("rest");
-                ConsoleUI.displayMessage("craft");
-                ConsoleUI.displayMessage("inv");
-                ConsoleUI.displayMessage("explore");
+                ConsoleUI.displayMessage("Dostępne komendy:");
+                ConsoleUI.displayMessage("quit    - zakończ grę");
+                ConsoleUI.displayMessage("load    - wczytaj zapisany stan gry");
+                ConsoleUI.displayMessage("save    - zapisz aktualny stan gry");
+                ConsoleUI.displayMessage("stats   - pokaż statystyki bohatera");
+                ConsoleUI.displayMessage("spells  - wyświetl dostępne zaklęcia");
+                ConsoleUI.displayMessage("rest    - odpocznij i odzyskaj zdrowie oraz manę");
+                ConsoleUI.displayMessage("craft   - stwórz zaklęcia");
+                ConsoleUI.displayMessage("inv     - pokaż ekwipunek i składniki");
+                ConsoleUI.displayMessage("explore - wyrusz na eksplorację świata, napotykaj przygody");
                 break;
 
             default:
