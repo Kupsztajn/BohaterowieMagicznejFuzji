@@ -3,6 +3,7 @@ package magicznafuzja;
 import magicznafuzja.entity.Enemy;
 import magicznafuzja.entity.Player;
 import magicznafuzja.exploration.ExplorationSystem;
+import magicznafuzja.inventory.Inventory;
 import magicznafuzja.io.CommandProcessor;
 import magicznafuzja.io.ConsoleUI;
 import magicznafuzja.magic.CraftingSystem;
@@ -11,8 +12,10 @@ import magicznafuzja.magic.Spell;
 import magicznafuzja.util.DataLoader;
 import magicznafuzja.util.SaveManager;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.Scanner;
 
 /**
  * Główna klasa gry zarządzająca pętlą rozgrywki
@@ -57,8 +60,14 @@ public class Game {
      */
     public void run() {
         ConsoleUI.displayWelcomeMessage();
-        //TODO: menu główne: kontynuuj,nowa gra, podaj nazwe postaci itd.
-        //TODO: zaczynając nową grę gracz powinien dostać 5 losowych przedmiotów
+        AskPlayerNameAndWelcome();
+        ConsoleUI.displayMenu();
+        waitForEnter();
+        displayRules();
+        waitForEnter();
+        giveStartingItems(5);
+        waitForEnterClearAndStart();
+        //TODO: menu główne: kontynuuj,nowa gra itd.
 
         // Główna pętla gry
         while (gameRunning) {
@@ -74,6 +83,7 @@ public class Game {
 
             // Wyświetlenie statusu gry
             ConsoleUI.displayTurns(currentExplorationTurn,MAX_EXPLORATION_TURNS);
+            ConsoleUI.displayMessage("Co chcesz zrobić?");
 
             // Przetwarzanie komendy użytkownika
             commandProcessor.processCommand();
@@ -100,6 +110,7 @@ public class Game {
     //TODO: może jakieś statystyki czy coś bo tera stypa
     private void handlePlayerDeath() {
         ConsoleUI.displayMessage("Zostałeś pokonany!");
+        ConsoleUI.displayMessage("Bohater " + player.getName() + " niestety poległ w walce [^]");
         gameRunning = false;
     }
 
@@ -153,6 +164,79 @@ public class Game {
             ConsoleUI.displayMessage("Nie udało się wczytać zapisu.");
         }
     }
+
+    public void AskPlayerNameAndWelcome(){
+        ConsoleUI.displayMessage("Podaj imie bohatera");
+        System.out.print("> ");
+        Scanner scanner = new Scanner(System.in);
+        String playerName = scanner.nextLine();
+
+        if (playerName.isEmpty()) {
+            ConsoleUI.displayMessage("Nie podano komendy.");
+            return;
+        }
+        player.setName(playerName);
+        ConsoleUI.displayMessage("Witaj bohaterze " + player.getName() + " ! Zaczynamy podróż!");
+    }
+
+    private void giveStartingItems(int count) {
+        ConsoleUI.displayMessage("Zabierasz z wioski, z której rozpoczynasz eksploracje, kilka skladnikow do zaklec:");
+        List<Ingredient> allIngredients = craftingSystem.getIngredients();  // Lista wszystkich składników
+        if (allIngredients == null || allIngredients.isEmpty()) {
+            ConsoleUI.displayMessage("Brak dostępnych składników do rozdania.");
+            return;
+        }
+
+        // Kopia listy żeby losować bez powtórzeń
+        List<Ingredient> ingredientsPool = new ArrayList<>(allIngredients);
+
+        for (int i = 0; i < count && !ingredientsPool.isEmpty(); i++) {
+            int index = rng.nextInt(ingredientsPool.size());
+            Ingredient chosen = ingredientsPool.remove(index);  // Usuwamy żeby nie dawać dwóch razy tego samego
+            player.getInventory().addIngredient(chosen.getName());
+        }
+    }
+
+    public void displayRules(){
+        ConsoleUI.displayMessage(
+                "ZASADY GRY:\n" +
+                        "- Gracz zaczyna z 50 punktami many.\n" +
+                        "- Każde zaklęcie kosztuje określoną ilość many.\n" +
+                        "- Podczas eksploracji istnieje szansa na spotkanie potwora.\n" +
+                        "  Trzeba wtedy walczyć lub próbować uciec — ucieczka nie zawsze się uda.\n" +
+                        "- Gracz może tworzyć zaklęcia używając znalezionych receptur.\n" +
+                        "  Zaklęcia mają różne efekty na gracza lub wroga.\n" +
+                        "- Można też improwizować i próbować stworzyć zaklęcie z dostępnych składników,\n" +
+                        "  ale jest ryzyko niepowodzenia i utraty składników.\n" +
+                        "Powodzenia w magicznej przygodzie!"
+        );
+
+    }
+
+    public static void waitForEnter(){
+        System.out.println("Naciśnij Enter, aby kontynuować...");
+        Scanner scanner = new Scanner(System.in);
+        scanner.nextLine();
+    }
+
+    public static void waitForEnterClearAndStart() {
+        waitForEnter();
+        System.out.println("Wyruszyłeś z wioski, powodzenia!");
+
+        try {
+            Thread.sleep(3000);  // 3000 ms = 3 sekundy
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        clearConsole();
+    }
+
+    public static void clearConsole() {
+            for (int i = 0; i < 50; i++) {
+                System.out.println();
+            }
+        }
 
 
 
