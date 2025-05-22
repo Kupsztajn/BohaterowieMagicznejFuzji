@@ -60,14 +60,17 @@ public class Game {
      */
     public void run() {
         ConsoleUI.displayWelcomeMessage();
+        //TODO: KONTYNUUJ GRĘ lub nowa
+
+        //to jest do new game
         AskPlayerNameAndWelcome();
         ConsoleUI.displayMenu();
-        waitForEnter();
-        displayRules();
-        waitForEnter();
+        ConsoleUI.waitForEnter();
+        ConsoleUI.displayRules();
+        ConsoleUI.waitForEnter();
         giveStartingItems(5);
-        waitForEnterClearAndStart();
-        //TODO: menu główne: kontynuuj,nowa gra itd.
+        ConsoleUI.waitForEnterClearAndStart();
+
 
         // Główna pętla gry
         while (gameRunning) {
@@ -196,49 +199,6 @@ public class Game {
             player.getInventory().addIngredient(chosen.getName());
         }
     }
-
-    public void displayRules(){
-        ConsoleUI.displayMessage(
-                "ZASADY GRY:\n" +
-                        "- Gracz zaczyna z 50 punktami many.\n" +
-                        "- Każde zaklęcie kosztuje określoną ilość many.\n" +
-                        "- Podczas eksploracji istnieje szansa na spotkanie potwora.\n" +
-                        "  Trzeba wtedy walczyć lub próbować uciec — ucieczka nie zawsze się uda.\n" +
-                        "- Gracz może tworzyć zaklęcia używając znalezionych receptur.\n" +
-                        "  Zaklęcia mają różne efekty na gracza lub wroga.\n" +
-                        "- Można też improwizować i próbować stworzyć zaklęcie z dostępnych składników,\n" +
-                        "  ale jest ryzyko niepowodzenia i utraty składników.\n" +
-                        "Powodzenia w magicznej przygodzie!"
-        );
-
-    }
-
-    public static void waitForEnter(){
-        System.out.println("Naciśnij Enter, aby kontynuować...");
-        Scanner scanner = new Scanner(System.in);
-        scanner.nextLine();
-    }
-
-    public static void waitForEnterClearAndStart() {
-        waitForEnter();
-        System.out.println("Wyruszyłeś z wioski, powodzenia!");
-
-        try {
-            Thread.sleep(3000);  // 3000 ms = 3 sekundy
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-
-        clearConsole();
-    }
-
-    public static void clearConsole() {
-            for (int i = 0; i < 50; i++) {
-                System.out.println();
-            }
-        }
-
-
 
     /**
      * Pobranie aktualnego gracza

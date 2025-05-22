@@ -4,6 +4,7 @@ import magicznafuzja.combat.StatusEffect;
 import magicznafuzja.entity.Player;
 
 import java.util.List;
+import java.util.Scanner;
 
 public final class ConsoleUI {
 
@@ -48,7 +49,7 @@ public final class ConsoleUI {
         ConsoleUI.displayMessage(sb.toString());
     }
 
-    //TODO: naprawić to żeby było coś sensownego
+    //TODO: dodać liczbe zebranych przedmiotów czy ile tur udało się przeżyć
     public static void displayGameOver(int currentExplorationTurn, Player player) {
         Art.DrawGameOver();
     }
@@ -83,5 +84,39 @@ public final class ConsoleUI {
                         "inv     - pokaż ekwipunek\n" +
                         "explore - eksploruj świat gry\n"
         );
+    }
+
+    public static void displayRules(){
+        ConsoleUI.displayMessage(
+                "ZASADY GRY:\n" +
+                        "- Gracz zaczyna z 50 punktami many.\n" +
+                        "- Każde zaklęcie kosztuje określoną ilość many.\n" +
+                        "- Podczas eksploracji istnieje szansa na spotkanie potwora.\n" +
+                        "  Trzeba wtedy walczyć lub próbować uciec — ucieczka nie zawsze się uda.\n" +
+                        "- Gracz może tworzyć zaklęcia używając znalezionych receptur.\n" +
+                        "  Zaklęcia mają różne efekty na gracza lub wroga.\n" +
+                        "- Można też improwizować i próbować stworzyć zaklęcie z dostępnych składników,\n" +
+                        "  ale jest ryzyko niepowodzenia i utraty składników.\n" +
+                        "Powodzenia w magicznej przygodzie!"
+        );
+
+    }
+
+    public static void waitForEnter(){
+        System.out.println("Naciśnij Enter, aby kontynuować...");
+        Scanner scanner = new Scanner(System.in);
+        scanner.nextLine();
+    }
+
+    public static void waitForEnterClearAndStart() {
+        System.out.println("Wyruszyłeś z wioski, powodzenia!");
+        waitForEnter();
+        clearConsole();
+    }
+
+    public static void clearConsole() {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
     }
 }
