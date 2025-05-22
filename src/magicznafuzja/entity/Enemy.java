@@ -15,11 +15,13 @@ public class Enemy implements Combatant {
     private String elementalResistance;
     private List<StatusEffect> activeStatusEffects;
     private StatusEffect attackStatusEffect;
+    private int xpReward;
 
     public Enemy() {
+        this.activeStatusEffects = new ArrayList<>();
     }
 
-    public Enemy(String name, int maxHp, int attack, int defense, String elementalWeakness, String elementalResistance, StatusEffect attackStatusEffect) {
+    public Enemy(String name, int maxHp, int attack, int defense, String elementalWeakness, String elementalResistance, StatusEffect attackStatusEffect, int xpReward) {
         this.name = name;
         this.maxHp = maxHp;
         this.hp = maxHp;
@@ -29,6 +31,7 @@ public class Enemy implements Combatant {
         this.elementalResistance = elementalResistance;
         this.activeStatusEffects = new ArrayList<>();
         this.attackStatusEffect = attackStatusEffect;
+        this.xpReward = xpReward;
     }
 
     public String getName() {
@@ -50,7 +53,6 @@ public class Enemy implements Combatant {
         return maxHp;
     }
 
-
     @Override
     public int getAttack() {
         return attack;
@@ -71,14 +73,15 @@ public class Enemy implements Combatant {
 
     @Override
     public boolean isAlive() {
-        return false;
+        return hp > 0;
     }
 
     @Override
     public void heal(int amount) {
-        return;
+        int newHp = Math.min(hp + amount, maxHp);
+        setHp(newHp);
+        System.out.println(name + " leczy się o " + amount + ". HP: " + hp + "/" + maxHp);
     }
-
 
     @Override
     public void takeDamage(int damage) {
@@ -94,7 +97,6 @@ public class Enemy implements Combatant {
 
     @Override
     public void processStatusEffects() {
-        // Procesuj działanie efektów i skracaj ich czas trwania
         List<StatusEffect> toRemove = new ArrayList<>();
         for (StatusEffect effect : activeStatusEffects) {
             effect.applyEffect(this);
@@ -117,5 +119,13 @@ public class Enemy implements Combatant {
 
     public void setAttackStatusEffect(StatusEffect x) {
         attackStatusEffect = x;
+    }
+
+    public int getXpReward() {
+        return xpReward;
+    }
+
+    public void setXpReward(int xpReward) {
+        this.xpReward = xpReward;
     }
 }

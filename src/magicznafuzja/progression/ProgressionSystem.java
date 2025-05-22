@@ -1,4 +1,3 @@
-//TODO: system levelovania??? chociaż sam nie wiem, ogólne podwaliny są, player ma defense, attack itd.
 package magicznafuzja.progression;
 
 import magicznafuzja.entity.Player;
@@ -21,7 +20,7 @@ public class ProgressionSystem {
     }
 
     private void checkLevelUp() {
-        int xpForNextLevel = level * 100; // przykładowy próg
+        int xpForNextLevel = level * 100;
         while (xp >= xpForNextLevel) {
             xp -= xpForNextLevel;
             level++;
@@ -32,10 +31,13 @@ public class ProgressionSystem {
 
     private void levelUp() {
         System.out.println("Awansowałeś na poziom " + level + "!");
-        player.setHp(player.getMaxHp() + 2);
-        player.setMana(player.getMaxMana() + 3);
-        // Podbij max HP i many i statystyki
-        // Możesz też dodać wzrost attack/defense, tutaj uproszczone
+        player.setLevel(level);
+        player.setMaxHp(player.getMaxHp() + 2);
+        player.setHp(player.getMaxHp());
+        player.setMaxMana(player.getMaxMana() + 3);
+        player.setMana(player.getMaxMana());
+        player.setAttack(player.getAttack() + 1);
+        player.setDefense(player.getDefense() + 1);
     }
 
     public int getLevel() {

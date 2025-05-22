@@ -1,14 +1,17 @@
 package magicznafuzja.combat;
 
+import java.util.List;
+
 public interface Combatant {
-    //TODO: w sumie chyba część metod związanych z status effects mogła by tu być (bo player i enemy implementuja ten interfejs i oni jako jedyni maja wszystkie podobne funkcje) ale to jest kupa roboty i nie widze chyba sensu
+    String getName();
     int getHp();
     void setHp(int hp);
     int getAttack();
     int getDefense();
-    void takeDamage(int damage);
-    void heal(int amount);
-    void processStatusEffects();
-    void addStatusEffect(StatusEffect effect);
     boolean isAlive();
+    void heal(int amount);
+    void takeDamage(int damage);
+    void addStatusEffect(StatusEffect effect);
+    void processStatusEffects();
+    List<StatusEffect> getActiveStatusEffects();
 }

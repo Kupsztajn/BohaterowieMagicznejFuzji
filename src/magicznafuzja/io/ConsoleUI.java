@@ -10,69 +10,109 @@ public final class ConsoleUI {
 
     public static ConsoleArt Art;
 
-    public static void initConsoleArt(){
+    public static final String ANSI_RESET = "\u001B[0m";
+    public static final String ANSI_RED = "\u001B[31m";
+    public static final String ANSI_GREEN = "\u001B[32m";
+    public static final String ANSI_YELLOW = "\u001B[33m";
+    public static final String ANSI_BLUE = "\u001B[34m";
+    public static final String ANSI_PURPLE = "\u001B[35m";
+    public static final String ANSI_CYAN = "\u001B[36m";
+    public static final String ANSI_ORANGE = "\u001B[38;5;208m";
+
+    public static void initConsoleArt() {
         Art = new ConsoleArt();
     }
 
     public static void displayWelcomeMessage() {
         initConsoleArt();
         Art.DrawTitle();
-        ConsoleUI.displayMessage("Witaj w Bohaterach Magicznej Fuzji!");
-
+        displayMessage("Witaj w Bohaterach Magicznej Fuzji!");
     }
 
-    public static void displayStatus(Player player) {
+    // Wyświetla kolorowy status gracza (użyj przed każdą turą)
+    public static void displayStatusColored(Player player) {
         StringBuilder sb = new StringBuilder();
-        sb.append("=== Epickie statystyki ===\n");
-        sb.append("Bohater: ").append(player.getName()).append("\n");
-        sb.append("HP: ").append(player.getHp()).append(" / ").append(player.getMaxHp()).append("\n");
-        sb.append("Mana: ").append(player.getMana()).append(" / ").append(player.getMaxMana()).append("\n");
-        sb.append("Atak: ").append(player.getAttack()).append("\n");
+
+        sb.append(ANSI_YELLOW).append("=== Epickie statystyki ===").append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_YELLOW).append("Bohater: ").append(player.getName()).append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_YELLOW).append("Poziom: ").append(player.getLevel()).append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_RED).append("HP: ").append(player.getHp()).append(" / ").append(player.getMaxHp()).append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_BLUE).append("Mana: ").append(player.getMana()).append(" / ").append(player.getMaxMana()).append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_GREEN).append("Atak: ").append(player.getAttack()).append(ANSI_RESET).append("\n");
+
         sb.append("Obrona: ").append(player.getDefense()).append("\n");
 
         int invCount = player.getInventory().getIngredients().size();
-        sb.append("Składniki w ekwipunku: ").append(invCount).append("\n");
+        sb.append(ANSI_PURPLE).append("Składniki w ekwipunku: ").append(invCount).append(ANSI_RESET).append("\n");
 
         int spellsCount = player.getSpellBook().getKnownSpells().size();
-        sb.append("Znane zaklęcia: ").append(spellsCount).append("\n");
+        sb.append(ANSI_CYAN).append("Znane zaklęcia: ").append(spellsCount).append(ANSI_RESET).append("\n");
 
         List<StatusEffect> effects = player.getActiveStatusEffects();
         if (effects.isEmpty()) {
             sb.append("Aktywne efekty: brak\n");
         } else {
-            sb.append("Aktywne efekty:\n");
+            sb.append(ANSI_ORANGE).append("Aktywne efekty:").append(ANSI_RESET).append("\n");
             for (StatusEffect effect : effects) {
-                sb.append(" - ").append(effect.getType()).append(" (pozostało ").append(effect.getDuration()).append(" tur)\n");
+                sb.append(" - ").append(effect.getType())
+                        .append(" (pozostało ").append(effect.getDuration()).append(" tur)\n");
             }
         }
 
-        ConsoleUI.displayMessage(sb.toString());
+        displayMessage(sb.toString());
     }
 
-    //TODO: dodać liczbe zebranych przedmiotów czy ile tur udało się przeżyć
     public static void displayGameOver(int currentExplorationTurn, Player player) {
         Art.DrawGameOver();
+        System.out.println();
+        ConsoleUI.displayRunSummary(player, currentExplorationTurn);
+        System.out.println();
+        displayMessage(ANSI_RED + "Koniec gry!" + ANSI_RESET);
+        displayMessage("Przetrwałeś " + currentExplorationTurn + " tur.");
+        displayMessage("Zebrałeś " + player.getInventory().getIngredients().size() + " składników.");
+        displayMessage("Dzięki za grę, " + player.getName() + "!");
     }
 
-    //TODO: metody do kolorowego wyświetlania przebiegu walki, przedmiotów itp. ???
+    // Kolorowe komunikaty
+    public static void displayDamage(String message) {
+        System.out.println(ANSI_RED + message + ANSI_RESET);
+    }
+
+    public static void displayHealing(String message) {
+        System.out.println(ANSI_GREEN + message + ANSI_RESET);
+    }
+
+    public static void displayInfo(String message) {
+        System.out.println(ANSI_YELLOW + message + ANSI_RESET);
+    }
 
     public static void displayMessage(String s) {
         System.out.println(s);
     }
 
     public static void displayRunSummary(Player player, int currentExplorationTurn) {
-        //TODO: sensowne summary gry
-        ConsoleUI.displayMessage("Current exploration turn: " + currentExplorationTurn);
-        ConsoleUI.displayMessage("Current player: " + player.getName());
+        displayInfo("===== Podsumowanie gry =====");
+        displayMessage("Bohater: " + player.getName());
+        displayMessage("Poziom: " + player.getLevel());
+        displayMessage("Przetrwałeś tur: " + currentExplorationTurn);
+        displayMessage("Aktualne HP: " + player.getHp() + "/" + player.getMaxHp());
+        displayMessage("Aktualna mana: " + player.getMana() + "/" + player.getMaxMana());
+        displayMessage("Składniki w ekwipunku: " + player.getInventory().getIngredients().size());
+        displayInfo("============================");
     }
 
     public static void displayTurns(int currentExplorationTurn, int MAX_EXPLORATION_TURNS) {
-        ConsoleUI.displayMessage("Aktualna tura: " + currentExplorationTurn);
-        ConsoleUI.displayMessage("Max tur: " + MAX_EXPLORATION_TURNS);
+        displayMessage("Aktualna tura: " + currentExplorationTurn);
+        displayMessage("Max tur: " + MAX_EXPLORATION_TURNS);
     }
 
     public static void displayMenu() {
-        ConsoleUI.displayMessage(
+        displayMessage(
                 "Oto Twoja lista dostępnych komend, zawsze jezeli bedziesz chcial na nie spojrzec wpisz >help:\n" +
                         "quit    - zakończ grę\n" +
                         "load    - wczytaj zapisany stan gry\n" +
@@ -86,8 +126,8 @@ public final class ConsoleUI {
         );
     }
 
-    public static void displayRules(){
-        ConsoleUI.displayMessage(
+    public static void displayRules() {
+        displayMessage(
                 "ZASADY GRY:\n" +
                         "- Gracz zaczyna z 50 punktami many.\n" +
                         "- Każde zaklęcie kosztuje określoną ilość many.\n" +
@@ -99,10 +139,9 @@ public final class ConsoleUI {
                         "  ale jest ryzyko niepowodzenia i utraty składników.\n" +
                         "Powodzenia w magicznej przygodzie!"
         );
-
     }
 
-    public static void waitForEnter(){
+    public static void waitForEnter() {
         System.out.println("Naciśnij Enter, aby kontynuować...");
         Scanner scanner = new Scanner(System.in);
         scanner.nextLine();

@@ -25,13 +25,11 @@ public class EncounterGenerator {
 
     public Enemy generateEnemy() {
         if (enemies == null || enemies.isEmpty()) {
-            // Jeśli lista jest pusta, zwróć domyślnego Goblina
-            return new Enemy("Nieznany Goblin", 30, 5, 2, "ogień", "woda", null);
+            return new Enemy("Nieznany Goblin", 30, 5, 2, "ogień", "woda", null, 10);
         }
         int index = rng.nextInt(enemies.size());
         Enemy template = enemies.get(index);
 
-        // Stwórz nową instancję przeciwnika na podstawie wzorca (żeby nie modyfikować oryginału)
         return new Enemy(
                 template.getName(),
                 template.getMaxHp(),
@@ -39,8 +37,10 @@ public class EncounterGenerator {
                 template.getDefense(),
                 template.getElementalWeakness(),
                 template.getElementalResistance(),
-                template.getAttackStatusEffect()
+                template.getAttackStatusEffect(),
+                template.getXpReward()
         );
     }
+
 
 }

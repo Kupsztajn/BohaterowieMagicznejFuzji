@@ -4,7 +4,9 @@ import magicznafuzja.combat.Combatant;
 import magicznafuzja.combat.StatusEffect;
 import magicznafuzja.inventory.Inventory;
 import magicznafuzja.magic.SpellBook;
+import magicznafuzja.progression.ProgressionSystem;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import java.util.ArrayList;
@@ -23,6 +25,10 @@ public class Player implements Combatant {
     private SpellBook spellBook;
     private List<StatusEffect> activeStatusEffects;
 
+    private int level = 1;
+
+    @JsonIgnore
+    private ProgressionSystem progressionSystem;
 
     public Player(String name, int maxHp, int maxMana, int attack, int defense) {
         this.name = name;
@@ -35,10 +41,12 @@ public class Player implements Combatant {
         this.inventory = new Inventory();
         this.spellBook = new SpellBook();
         this.activeStatusEffects = new ArrayList<>();
-
+        this.progressionSystem = new ProgressionSystem(this);
+        this.level = progressionSystem.getLevel();
     }
 
     public Player() {
+        this.progressionSystem = new ProgressionSystem(this);
     }
 
     // Gettery i settery
@@ -83,14 +91,32 @@ public class Player implements Combatant {
         return spellBook;
     }
 
-    // Metoda do zadawania obrażeń
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public ProgressionSystem getProgressionSystem() {
+        return progressionSystem;
+    }
+
+    public void setProgressionSystem(ProgressionSystem progressionSystem) {
+        this.progressionSystem = progressionSystem;
+    }
+
+    // Mnożnik obrażeń zaklęć zależny od poziomu
+    public double getSpellDamageMultiplier() {
+        return 1.0 + 0.05 * (level - 1);
+    }
+
     public void takeDamage(int damage) {
-        int actualDamage = damage;
-        if (damage < 0) actualDamage = 0;
+        int actualDamage = damage < 0 ? 0 : damage;
         this.setHp(this.hp - actualDamage);
         System.out.println("Gracz otrzymuje " + actualDamage + " obrażeń. HP: " + this.hp + "/" + this.maxHp);
     }
-
 
     @Override
     public void heal(int amount) {
@@ -127,17 +153,15 @@ public class Player implements Combatant {
         System.out.println("Jesteś teraz pod wpływem efektu: " + effect.getType());
     }
 
-
     @Override
     public boolean isAlive() {
         return getHp() > 0;
     }
 
     public String getName() {
-        return name;  // Dodaj pole 'name' w Player i ustaw w konstruktorze
+        return name;
     }
 
-    // Metoda zmniejszania many
     public boolean useMana(int cost) {
         if (cost <= 0) {
             System.out.println("Zużyto 0 many. Pozostało: " + mana);
@@ -156,7 +180,6 @@ public class Player implements Combatant {
     public void setName(String name) {
         this.name = name;
     }
-
 
     public void setAttack(int attack) {
         this.attack = attack;

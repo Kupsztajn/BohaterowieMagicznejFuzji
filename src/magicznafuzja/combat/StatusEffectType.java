@@ -1,5 +1,9 @@
 package magicznafuzja.combat;
 
 public enum StatusEffectType {
-    FREEZE, BURN, WEAKNESS, POISON, BLINDNESS;
+    BURN,
+    POISON,
+    FREEZE,
+    WEAKNESS,
+    BLINDNESS
 }

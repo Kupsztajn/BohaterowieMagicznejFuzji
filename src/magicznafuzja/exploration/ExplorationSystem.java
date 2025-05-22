@@ -81,11 +81,17 @@ public class ExplorationSystem {
         }
     }
 
+    //TODO: nie no to jest do zmiany xDD
     private void rareEvent() {
-        //TODO: !!!WAŻNE!!! bo pojawia sie w głównej pętli gry
-        //TODO: zaimplementować jakieś ciekawe wydarzenie np. może dostajesz jakieś zaklęcie albo nwm co. Coś unikalnego ciekawego
-        System.out.println("TODO: Występuje rzadkie wydarzenie eksploracji. Czujesz magiczną aurę...");
+        System.out.println("Występuje rzadkie wydarzenie eksploracji. Czujesz magiczną aurę...");
+        System.out.println();
+        System.out.println("  *   *  ");
+        System.out.println("    *    ");
+        System.out.println(" \\_____/ ");
+        System.out.println();
+        System.out.println("Magiczna moc przepływa przez ciebie!");
     }
+
 
     public EncounterGenerator getEncounterGenerator() {
         return encounterGenerator;

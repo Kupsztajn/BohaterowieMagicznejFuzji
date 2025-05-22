@@ -68,12 +68,9 @@ public class CommandProcessor {
                 player.getSpellBook().listSpells();
                 break;
 
-
             case "rest":
                 player.regenMana((int)(player.getMaxMana() * 0.5));
-
                 player.heal((int)(player.getMaxHp() * 0.5));
-
                 ConsoleUI.displayMessage("Odpoczywasz i regenerujesz sporo zdrowia oraz many.");
                 game.incrementExplorationTurn();
                 ConsoleUI.displayMessage("Mija jedna tura.");
@@ -90,9 +87,8 @@ public class CommandProcessor {
                     craftingSystem.craftOutsideCombat(idx, player);
                 break;
 
-
             case "stats":
-                ConsoleUI.displayStatus(player);
+                ConsoleUI.displayStatusColored(player);
                 break;
 
             case "save":

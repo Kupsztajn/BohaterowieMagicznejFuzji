@@ -1,8 +1,6 @@
 package magicznafuzja.combat;
 
-
 import magicznafuzja.io.ConsoleUI;
-
 
 public class StatusEffect {
     private StatusEffectType type;
@@ -31,36 +29,40 @@ public class StatusEffect {
         this.duration = duration;
     }
 
-    // Reszta metody pozostaje bez zmian
     public void decrementDuration() {
         duration--;
     }
 
+    public boolean isExpired() {
+        return duration <= 0;
+    }
+
     public void applyEffect(Combatant target) {
+        // Apply the effect first
         switch(type) {
             case BURN:
-                ConsoleUI.displayMessage("Efekt Płonący zadaje 5 obrażeń.");
+                ConsoleUI.displayMessage(target.getName() + " płonie i otrzymuje 5 obrażeń od ognia.");
                 target.takeDamage(5);
                 break;
             case POISON:
-                ConsoleUI.displayMessage("Efekt Zatrucie zadaje 3 obrażenia.");
+                ConsoleUI.displayMessage(target.getName() + " jest zatruty i otrzymuje 3 obrażenia od trucizny.");
                 target.takeDamage(3);
                 break;
             case FREEZE:
-                ConsoleUI.displayMessage("TODO: Efekt Zamrożenie - pomijanie tury.");
-                //TODO: to można dać np. na początku tury gracza/przeciwnika
-                // Tutaj w CombatSystem będzie logika pomijania tury
+                // Efekt zamrożenia jest obsługiwany w CombatSystem - tutaj tylko komunikat
+                ConsoleUI.displayMessage(target.getName() + " jest zamrożony.");
                 break;
             case WEAKNESS:
-                ConsoleUI.displayMessage("TODO: Efekt Osłabienie - osłabienie ataku.");
-                //TODO: o WEAKNESS trzeba się pytać kiedy gracz/przeciwnik zadaje obrażenia
-                // Można obsłużyć modyfikując statystyki
+                // Efekt osłabienia jest obsługiwany podczas zadawania obrażeń - tutaj tylko komunikat
+                ConsoleUI.displayMessage(target.getName() + " jest osłabiony.");
                 break;
             case BLINDNESS:
-                ConsoleUI.displayMessage("TODO: Efekt Oślepienie - 50% szansy na pudło.");
-                //TODO: tak samo jak WEAKNESS
-                // Logika do walki
+                // Efekt oślepienia jest obsługiwany podczas ataku - tutaj tylko komunikat
+                ConsoleUI.displayMessage(target.getName() + " jest oślepiony.");
                 break;
         }
+
+        // Then decrement duration
+        decrementDuration();
     }
 }
