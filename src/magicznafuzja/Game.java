@@ -86,7 +86,7 @@ public class Game {
                 break;
             }
 
-            ConsoleUI.displayStatusColored(player);
+            ConsoleUI.displayStatusShort(player);
             ConsoleUI.displayTurns(currentExplorationTurn, MAX_EXPLORATION_TURNS);
             ConsoleUI.displayMessage("Co chcesz zrobić?");
 
@@ -97,6 +97,7 @@ public class Game {
     }
 
     private void endRun() {
+        //TODO: nie zapisuje nic nowego
         ConsoleUI.displayMessage("Zakończyłeś eksplorację ruin!");
         ConsoleUI.displayRunSummary(player, currentExplorationTurn);
         gameRunning = false;

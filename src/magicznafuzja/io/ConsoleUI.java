@@ -158,4 +158,39 @@ public final class ConsoleUI {
             System.out.println();
         }
     }
+
+    public static void displayStatusShort(Player player) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(ANSI_YELLOW).append("Bohater: ").append(player.getName()).append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_RED).append("HP: ").append(player.getHp()).append(" / ").append(player.getMaxHp()).append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_BLUE).append("Mana: ").append(player.getMana()).append(" / ").append(player.getMaxMana()).append(ANSI_RESET).append("\n");
+
+        displayMessage(sb.toString());
+    }
+
+    public static void displayStatusBattle(Player player) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(ANSI_YELLOW).append("Bohater: ").append(player.getName()).append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_RED).append("HP: ").append(player.getHp()).append(" / ").append(player.getMaxHp()).append(ANSI_RESET).append("\n");
+
+        sb.append(ANSI_BLUE).append("Mana: ").append(player.getMana()).append(" / ").append(player.getMaxMana()).append(ANSI_RESET).append("\n");
+
+        List<StatusEffect> effects = player.getActiveStatusEffects();
+        if (effects.isEmpty()) {
+            sb.append("Aktywne efekty: brak\n");
+        } else {
+            sb.append(ANSI_ORANGE).append("Aktywne efekty:").append(ANSI_RESET).append("\n");
+            for (StatusEffect effect : effects) {
+                sb.append(" - ").append(effect.getType())
+                        .append(" (pozostało ").append(effect.getDuration()).append(" tur)\n");
+            }
+        }
+
+        displayMessage(sb.toString());
+    }
 }

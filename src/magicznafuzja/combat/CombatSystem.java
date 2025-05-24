@@ -100,7 +100,7 @@ public class CombatSystem {
 
     private void playerTurn() {
         ConsoleUI.displayMessage("\n--- Twoja tura ---");
-        ConsoleUI.displayStatusColored(player);
+        ConsoleUI.displayStatusBattle(player);
         ConsoleUI.displayMessage(enemy.getName() + " HP: " + enemy.getHp() + "/" + enemy.getMaxHp());
 
         if (skipTurnDueToFreeze(player)) {
