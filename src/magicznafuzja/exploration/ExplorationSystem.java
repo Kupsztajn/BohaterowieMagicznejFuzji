@@ -38,10 +38,7 @@ public class ExplorationSystem {
             case "RareEvent":
                 rareEvent();
                 return;
-            default:
 
-                System.out.println("Nieznane wydarzenie eksploracji.");
-                return;
         }
     }
 
@@ -81,15 +78,51 @@ public class ExplorationSystem {
         }
     }
 
-    //TODO: nie no to jest do zmiany xDD
     private void rareEvent() {
-        System.out.println("Występuje rzadkie wydarzenie eksploracji. Czujesz magiczną aurę...");
-        System.out.println();
-        System.out.println("  *   *  ");
-        System.out.println("    *    ");
-        System.out.println(" \\_____/ ");
-        System.out.println();
-        System.out.println("Magiczna moc przepływa przez ciebie!");
+        int eventType = rng.nextInt(7); // 0-3 losowo
+        switch (eventType) {
+            case 0:
+                System.out.println("Występuje rzadkie wydarzenie eksploracji. Czujesz magiczną aurę...");
+                System.out.println();
+                System.out.println("  *   *  ");
+                System.out.println("    *    ");
+                System.out.println(" \\_____/ ");
+                System.out.println();
+                System.out.println("Magiczna moc przepływa przez ciebie!");
+                break;
+            case 1:
+                System.out.println("Znajdujesz starożytną księgę sztuk walki.");
+                System.out.println("Jej moc sprawia że otrzymujesz +5 do ataku.");
+                player.setAttack(player.getAttack() + 5);
+                break;
+            case 2:
+                System.out.println("Nagle czujesz przypływ energii. Twoje zdrowie się odnawia!");
+                player.heal(20);
+
+                break;
+            case 3:
+                System.out.println("Pojawia się tajemniczy czarodziej, który przekazuje ci 15 sztuk many.");
+                player.regenMana(15);
+                break;
+            case 4:
+                System.out.println("Znajdujesz LEGENDARNY MIECZ.");
+                System.out.println("Otrzymujesz +15 do ataku.");
+                player.setAttack(player.getAttack() + 15);
+                break;
+            case 5:
+                System.out.println("Znajdujesz sakwę. Od teraz możesz nieść więcej many.");
+                System.out.println("Otrzymujesz +25 do maksymalnej ilości posiadania many.");
+                player.setMaxMana(player.getMaxMana() + 25);
+                break;
+            case 6:
+                System.out.println("Spotykasz śliczną boginię Wieczności. Obdarowuję cię ona życiem i miłością <33");
+                System.out.println("Twoje maksymalne punkty życia zostały zwiększone o 25 hp");
+                System.out.println("Twoje punkty życia zostały zwiększone o 25 hp");
+                player.setMaxHp(player.getMaxHp() + 25);
+                player.setHp(player.getHp() + 25);
+                System.out.println("Bogini Wieczności macha do ciebie na pożegnanie <33");
+                break;
+        }
     }
 
 
