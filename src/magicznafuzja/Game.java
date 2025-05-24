@@ -1,5 +1,6 @@
 package magicznafuzja;
 
+import magicznafuzja.combat.StatusEffect;
 import magicznafuzja.entity.Enemy;
 import magicznafuzja.entity.Player;
 import magicznafuzja.exploration.ExplorationSystem;
@@ -97,10 +98,35 @@ public class Game {
     }
 
     private void endRun() {
-        ConsoleUI.displayMessage("Zakończyłeś eksplorację ruin!");
-        ConsoleUI.displayRunSummary(player, currentExplorationTurn);
+        ConsoleUI.displayMessage("GRATULACJE BOHATERZE, zakończyłeś eksplorację ruin!");
+        //ConsoleUI.displayRunSummary(player, currentExplorationTurn);
+        saveWhenWin();
+        ConsoleUI.displayMessage("Wszystkie twoje przedmioty i progress postaci został zapisany.");
+        ConsoleUI.displayMessage("Teraz możesz rozpocząć nową grę zachowując wszystkie twoje umiejętności i ekwipunek");
         gameRunning = false;
     }
+
+    public void saveWhenWin() {
+        int prevTurn = this.currentExplorationTurn;
+        int prevHp   = this.player.getHp();
+        int prevMana = this.player.getMana();
+        List<StatusEffect> prevEffects = new ArrayList<>(this.player.getActiveStatusEffects());
+
+        try {
+            this.currentExplorationTurn = 0;
+            this.player.setHp(this.player.getMaxHp());
+            this.player.removeAllStatusEffects();
+            this.player.setMana(this.player.getMaxMana());
+
+            saveGame();
+        } finally {
+            this.currentExplorationTurn = prevTurn;
+            this.player.setHp(prevHp);
+            this.player.getActiveStatusEffects().addAll(prevEffects);
+            this.player.setMana(prevMana);
+        }
+    }
+
 
     private void handlePlayerDeath() {
         ConsoleUI.displayMessage("Zostałeś pokonany!");
