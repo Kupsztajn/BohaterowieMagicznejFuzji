@@ -153,15 +153,16 @@ public class Game {
         if (loadedGame != null) {
             this.player = loadedGame.player;
             this.currentExplorationTurn = loadedGame.currentExplorationTurn;
-
-            // Bardzo ważne: po wczytaniu ustaw progressionSystem ręcznie
             this.player.setProgressionSystem(new ProgressionSystem(this.player));
+            this.explorationSystem.setPlayer(this.player);
+            this.commandProcessor.setPlayer(this.player);
 
             ConsoleUI.displayMessage("Gra została wczytana.");
         } else {
             ConsoleUI.displayMessage("Nie udało się wczytać zapisu.");
         }
     }
+
 
     public void AskPlayerNameAndWelcome() {
         ConsoleUI.displayMessage("Podaj imie bohatera");
