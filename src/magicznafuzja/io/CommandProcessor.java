@@ -92,6 +92,7 @@ public class CommandProcessor {
                 break;
 
             case "save":
+                player.removeAllStatusEffects();
                 game.saveGame();
                 break;
 

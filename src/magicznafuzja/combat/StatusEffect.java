@@ -1,7 +1,9 @@
 package magicznafuzja.combat;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import magicznafuzja.io.ConsoleUI;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class StatusEffect {
     private StatusEffectType type;
     private int duration;
@@ -33,6 +35,7 @@ public class StatusEffect {
         duration--;
     }
 
+    @JsonIgnore
     public boolean isExpired() {
         return duration <= 0;
     }
@@ -48,15 +51,12 @@ public class StatusEffect {
                 target.takeDamage(3);
                 break;
             case FREEZE:
-                // Efekt zamrożenia jest obsługiwany w CombatSystem - tutaj tylko komunikat
                 ConsoleUI.displayMessage(target.getName() + " jest zamrożony.");
                 break;
             case WEAKNESS:
-                // Efekt osłabienia jest obsługiwany podczas zadawania obrażeń - tutaj tylko komunikat
                 ConsoleUI.displayMessage(target.getName() + " jest osłabiony.");
                 break;
             case BLINDNESS:
-                // Efekt oślepienia jest obsługiwany podczas ataku - tutaj tylko komunikat
                 ConsoleUI.displayMessage(target.getName() + " jest oślepiony.");
                 break;
         }
