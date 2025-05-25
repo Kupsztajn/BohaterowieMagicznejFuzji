@@ -150,7 +150,7 @@ public class Game {
 
     public void loadGame() {
         Game loadedGame = saveManager.loadGame();
-        if (loadedGame != null) {
+        if (loadedGame != null && isValidSave(loadedGame)) {
             this.player = loadedGame.player;
             this.currentExplorationTurn = loadedGame.currentExplorationTurn;
             this.player.setProgressionSystem(new ProgressionSystem(this.player));
@@ -159,7 +159,15 @@ public class Game {
 
             ConsoleUI.displayMessage("Gra została wczytana.");
         } else {
-            ConsoleUI.displayMessage("Nie udało się wczytać zapisu.");
+            ConsoleUI.displayMessage("Nie udało się wczytać zapisu lub zapis jest niepoprawny.");
+            ConsoleUI.displayMessage("Rozpoczynasz nową grę...");
+            AskPlayerNameAndWelcome();
+            ConsoleUI.displayMenu();
+            ConsoleUI.waitForEnter();
+            ConsoleUI.displayRules();
+            ConsoleUI.waitForEnter();
+            giveStartingItems(5);
+            ConsoleUI.waitForEnterClearAndStart();
         }
     }
 
@@ -193,6 +201,36 @@ public class Game {
             Ingredient chosen = ingredientsPool.remove(index);
             player.getInventory().addIngredient(chosen.getName());
         }
+    }
+
+    private boolean isValidSave(Game loadedGame) {
+        if (loadedGame.player == null) {
+            ConsoleUI.displayMessage("Błąd: Brak danych gracza w zapisie.");
+            return false;
+        }
+
+        if (loadedGame.player.getName() == null || loadedGame.player.getName().trim().isEmpty()) {
+            ConsoleUI.displayMessage("Błąd: Brak imienia gracza w zapisie.");
+            return false;
+        }
+
+        if (loadedGame.player.getMaxHp() <= 0 || loadedGame.player.getMaxMana() <= 0) {
+            ConsoleUI.displayMessage("Błąd: Niepoprawne statystyki gracza w zapisie.");
+            return false;
+        }
+
+        if (loadedGame.currentExplorationTurn < 0 || loadedGame.currentExplorationTurn > MAX_EXPLORATION_TURNS) {
+            ConsoleUI.displayMessage("Błąd: Niepoprawna tura eksploracji w zapisie.");
+            return false;
+        }
+
+        if (loadedGame.player.getInventory() == null) {
+            ConsoleUI.displayMessage("Błąd: Brak ekwipunku gracza w zapisie.");
+            return false;
+        }
+
+        // Wszystkie sprawdzenia przeszły pomyślnie
+        return true;
     }
 
     public Player getPlayer() {
