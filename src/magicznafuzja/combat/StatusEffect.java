@@ -38,7 +38,6 @@ public class StatusEffect {
     }
 
     public void applyEffect(Combatant target) {
-        // Apply the effect first
         switch(type) {
             case BURN:
                 ConsoleUI.displayMessage(target.getName() + " płonie i otrzymuje 5 obrażeń od ognia.");

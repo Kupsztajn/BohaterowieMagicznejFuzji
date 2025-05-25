@@ -12,7 +12,6 @@ public class Spell {
     private int manaCost;
     private StatusEffect spellStatusEffect;
 
-    // Konstruktor bezargumentowy potrzebny do Jacksona
     public Spell() {
     }
 
@@ -25,7 +24,6 @@ public class Spell {
         this.spellStatusEffect = spellStatusEffect;
     }
 
-    // Gettery i settery
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
