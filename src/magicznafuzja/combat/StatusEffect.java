@@ -61,7 +61,6 @@ public class StatusEffect {
                 break;
         }
 
-        // Then decrement duration
         decrementDuration();
     }
 }

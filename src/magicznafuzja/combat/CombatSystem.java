@@ -51,7 +51,6 @@ public class CombatSystem {
     private boolean skipTurnDueToFreeze(Combatant combatant) {
         if (isFrozen(combatant)) {
             ConsoleUI.displayMessage(combatant.getName() + " jest zamrożony i traci turę!");
-            // Process status effects to decrement freeze duration
             combatant.processStatusEffects();
             return true;
         }
@@ -75,7 +74,6 @@ public class CombatSystem {
             if (enemy.getHp() <= 0) {
                 ConsoleUI.displayMessage("Pokonałeś przeciwnika!");
 
-                // Dodajemy XP po pokonaniu przeciwnika
                 int xpReward = enemy.getXpReward();
                 player.getProgressionSystem().addXp(xpReward);
 
@@ -104,7 +102,6 @@ public class CombatSystem {
         ConsoleUI.displayMessage(enemy.getName() + " HP: " + enemy.getHp() + "/" + enemy.getMaxHp());
 
         if (skipTurnDueToFreeze(player)) {
-            // Status effects already processed in skipTurnDueToFreeze
             return;
         }
 
@@ -185,7 +182,6 @@ public class CombatSystem {
                 break;
         }
 
-        // Process status effects at the end of turn
         player.processStatusEffects();
     }
 
@@ -198,7 +194,7 @@ public class CombatSystem {
 
         Spell spell = spellBook.getSpellByName(spellName);
         if (!player.useMana(spell.getManaCost())) {
-            return; // brak many
+            return;
         }
 
         System.out.println("Rzucasz zaklęcie: " + spell.getName());
@@ -245,7 +241,6 @@ public class CombatSystem {
         ConsoleUI.displayMessage(enemy.getName() + " HP: " + enemy.getHp() + "/" + enemy.getMaxHp());
 
         if (skipTurnDueToFreeze(enemy)) {
-            // Status effects already processed in skipTurnDueToFreeze
             return;
         }
 
@@ -254,7 +249,6 @@ public class CombatSystem {
         if (isBlind(enemy)) {
             if (rng.nextDouble() < 0.5) {
                 System.out.println(enemy.getName() + " jest oślepiony i pudłuje!");
-                // Still process status effects even if the attack misses
                 enemy.processStatusEffects();
                 return;
             }
@@ -281,8 +275,6 @@ public class CombatSystem {
                 .noneMatch(e -> e.getType() == enemy.getAttackStatusEffect().getType())) {
             player.addStatusEffect(enemy.getAttackStatusEffect());
         }
-
-        // Process status effects at the end of turn
         enemy.processStatusEffects();
     }
 }

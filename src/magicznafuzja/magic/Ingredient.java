@@ -3,7 +3,6 @@ package magicznafuzja.magic;
 public class Ingredient {
     private String name;
 
-    // Konstruktor bezargumentowy
     public Ingredient() {
     }
 

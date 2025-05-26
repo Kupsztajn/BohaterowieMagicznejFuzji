@@ -229,7 +229,6 @@ public class Game {
             return false;
         }
 
-        // Wszystkie sprawdzenia przeszły pomyślnie
         return true;
     }
 

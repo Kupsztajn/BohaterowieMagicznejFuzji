@@ -66,11 +66,9 @@ public class ExplorationSystem {
             return;
         }
 
-        // Losuj zaklęcie
         int index = rng.nextInt(spells.size());
         var spell = spells.get(index);
 
-        // Pokaż nazwę zaklęcia i jego składniki (recepturę)
         System.out.println("Zaklęcie: " + spell.getName());
         System.out.println("Składniki tego zaklęcia to:");
         for (String ingredient : spell.getRecipe()) {

@@ -17,7 +17,7 @@ public class CraftingSystem {
         this.recipeMap = new HashMap<>();
 
         for (Spell spell : this.spells) {
-            List<String> sortedRecipe = new ArrayList<>(spell.getRecipe()); // recipe to list of String
+            List<String> sortedRecipe = new ArrayList<>(spell.getRecipe());
             Collections.sort(sortedRecipe);
             String key = String.join("+", sortedRecipe).toLowerCase();
             recipeMap.put(key, spell);
@@ -37,7 +37,7 @@ public class CraftingSystem {
 
     public String getRandomIngredient(Random rng) {
         if (ingredients.isEmpty()) return null;
-        return ingredients.get(rng.nextInt(ingredients.size())).getName(); // Pobieramy nazwę
+        return ingredients.get(rng.nextInt(ingredients.size())).getName();
     }
 
     public List<Ingredient> getIngredients() {
@@ -50,9 +50,9 @@ public class CraftingSystem {
 
     public void craftOutsideCombat(List<Integer> invIdx, Player player) {
         List<String> used = indicesToIngredients(invIdx, player.getInventory().getIngredients());
-        if (used == null) return;                // błędne indeksy
+        if (used == null) return;
 
-        Spell spell = recipeMap.get(key(used));  // ← teraz zwykły Spell
+        Spell spell = recipeMap.get(key(used));
 
         if (spell != null) {
             if (!discover(spell,player)) {

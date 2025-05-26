@@ -49,8 +49,6 @@ public class Player implements Combatant {
         this.progressionSystem = new ProgressionSystem(this);
     }
 
-    // Gettery i settery
-
     public int getHp() {
         return hp;
     }
@@ -107,7 +105,6 @@ public class Player implements Combatant {
         this.progressionSystem = progressionSystem;
     }
 
-    // Mnożnik obrażeń zaklęć zależny od poziomu
     public double getSpellDamageMultiplier() {
         return 1.0 + 0.05 * (level - 1);
     }

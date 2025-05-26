@@ -29,7 +29,6 @@ public final class ConsoleUI {
         displayMessage("Witaj w Bohaterach Magicznej Fuzji!");
     }
 
-    // Wyświetla kolorowy status gracza (użyj przed każdą turą)
     public static void displayStatusColored(Player player) {
         StringBuilder sb = new StringBuilder();
 
@@ -78,7 +77,6 @@ public final class ConsoleUI {
         displayMessage("Dzięki za grę, " + player.getName() + "!");
     }
 
-    // Kolorowe komunikaty
     public static void displayDamage(String message) {
         System.out.println(ANSI_RED + message + ANSI_RESET);
     }

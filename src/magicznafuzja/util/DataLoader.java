@@ -20,7 +20,7 @@ public class DataLoader {
             return objectMapper.readValue(is, new TypeReference<List<Spell>>() {});
         } catch (Exception e) {
             e.printStackTrace();
-            return List.of(); // pusty zwrot w razie błędu
+            return List.of();
         }
     }
 
